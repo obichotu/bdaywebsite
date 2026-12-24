@@ -2,284 +2,452 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Love Letter for Crush ❤️</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Little Letter for Gitanjali ♡</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 
-<style>
-#envelope {
-  position: relative;
-  width: 280px;
-  height: 180px;
-  margin: 150px auto 0;
-  background-color: #d9534f;
-  border-radius: 0 0 6px 6px;
-  box-shadow: 0 4px 20px rgba(0,0,0,.2);
-  perspective: 1000px;
-}
+  <style>
+    :root {
+      --ivory: #fffaf7;
+      --blush: #f5e6e9;
+      --dusty-pink: #dfb5bf;
+      --rose: #bd8492;
+      --deep-rose: #86515d;
+      --ink: #684850;
+    }
 
-.front {
-  position: absolute;
-  width: 0;
-  height: 0;
-  z-index: 3;
-}
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-.flap {
-  border-left: 140px solid transparent;
-  border-right: 140px solid transparent;
-  border-bottom: 82px solid transparent;
-  border-top: 98px solid #d9534f;
-  transform-origin: top;
-  pointer-events: none;
-}
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse at top, #fffdfb 0%, transparent 65%),
+        var(--blush);
+      color: var(--ink);
+      font-family: "DM Sans", sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 35px 18px;
+      overflow-x: hidden;
+    }
 
-.pocket {
-  border-left: 140px solid #f5a3a2;
-  border-right: 140px solid #f5a3a2;
-  border-bottom: 90px solid #ff6f61;
-  border-top: 90px solid transparent;
-  border-radius: 0 0 6px 6px;
-}
+    .page {
+      width: 100%;
+      max-width: 650px;
+      text-align: center;
+    }
 
-.letter {
-  position: relative;
-  background: white;
-  width: 90%;
-  height: 90%;
-  margin: auto;
-  top: 5%;
-  border-radius: 6px;
-  box-shadow: 0 2px 26px rgba(0,0,0,.12);
-  font-family: "Dancing Script", cursive;
-}
+    .eyebrow {
+      font-size: 10px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 14px;
+    }
 
-.letter:after {
-  content: "";
-  position: absolute;
-  inset: 0;
-}
+    h1 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(36px, 8vw, 54px);
+      font-weight: 400;
+      color: var(--deep-rose);
+      margin-bottom: 12px;
+    }
 
-.words {
-  position: absolute;
-  left: 10%;
-  width: 80%;
-  height: 14%;
-  background: #ffe6e6;
-}
+    .intro {
+      font-size: 13px;
+      color: #a47b83;
+      margin-bottom: 48px;
+      font-weight: 300;
+    }
 
-.words.line1 {
-  top: 10%;
-  width: 20%;
-  height: 7%;
-  font-size: .7rem;
-}
+    /* Envelope */
 
-.words.line2 {
-  top: 30%;
-  text-align: center;
-  font-size: 1.1rem;
-}
+    .envelope-area {
+      position: relative;
+      width: min(310px, 85vw);
+      height: 220px;
+      margin: 0 auto 35px;
+      perspective: 1000px;
+    }
 
-.words.line3 {
-  top: 50%;
-  font-size: 1.1rem;
-  text-align: center;
-}
+    .envelope {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      height: 175px;
+      background: var(--dusty-pink);
+      border-radius: 4px;
+      box-shadow: 0 18px 40px rgba(134, 81, 93, 0.13);
+      cursor: pointer;
+    }
 
-.words.line4 {
-  top: 70%;
-  font-size: 1.1rem;
-  text-align: center;
-}
+    .envelope-front {
+      position: absolute;
+      inset: 0;
+      background: #e8c5cc;
+      clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
+      border-radius: 4px;
+      z-index: 4;
+    }
 
-.open .flap {
-  transform: rotateX(180deg);
-  transition: transform .4s ease, z-index .6s;
-  z-index: 1;
-}
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100px;
+      background: #d9aab5;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top;
+      transition: transform 0.85s ease;
+      z-index: 5;
+    }
 
-.close .flap {
-  transform: rotateX(0deg);
-  transition: transform .4s .6s ease, z-index 1s;
-  z-index: 5;
-}
+    .seal {
+      position: absolute;
+      z-index: 6;
+      top: 82px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 37px;
+      height: 37px;
+      border-radius: 50%;
+      background: var(--deep-rose);
+      color: #fff8f5;
+      display: grid;
+      place-items: center;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 19px;
+      box-shadow: 0 3px 8px rgba(100, 50, 60, 0.15);
+      transition: opacity 0.4s ease;
+    }
 
-.close .letter {
-  transform: translateY(0);
-  transition: transform .4s ease, z-index 1s;
-  z-index: 1;
-}
+    .envelope.open .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
 
-.open .letter {
-  transform: translateY(-100px);
-  transition: transform .4s .6s ease, z-index .6s;
-  z-index: 2;
-}
+    .envelope.open .seal {
+      opacity: 0;
+      pointer-events: none;
+    }
 
-.hearts {
-  position: absolute;
-  top: 90px;
-  left: 0;
-  right: 0;
-  z-index: 2;
-}
+    .envelope-hint {
+      font-size: 11px;
+      color: var(--rose);
+      letter-spacing: 1px;
+      margin-top: 12px;
+    }
 
-.heart {
-  position: absolute;
-  bottom: 0;
-  right: 10%;
-  pointer-events: none;
-}
+    /* Letter */
 
-.heart:before,
-.heart:after {
-  position: absolute;
-  content: "";
-  left: 50px;
-  top: 0;
-  width: 50px;
-  height: 80px;
-  background: #e60073;
-  border-radius: 50px 50px 0 0;
-  transform: rotate(-45deg);
-  transform-origin: 0 100%;
-  pointer-events: none;
-}
+    .letter {
+      background: var(--ivory);
+      border: 1px solid rgba(189, 132, 146, 0.22);
+      border-radius: 5px;
+      padding: 35px 28px;
+      width: 100%;
+      max-width: 490px;
+      margin: 0 auto;
+      box-shadow: 0 15px 45px rgba(134, 81, 93, 0.08);
+      opacity: 0;
+      transform: translateY(35px) scale(0.97);
+      max-height: 0;
+      overflow: hidden;
+      transition:
+        opacity 0.9s ease,
+        transform 0.9s ease,
+        max-height 1s ease,
+        margin 0.8s ease;
+      pointer-events: none;
+    }
 
-.heart:after {
-  left: 0;
-  transform: rotate(45deg);
-  transform-origin: 100% 100%;
-}
+    .letter.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      max-height: 1000px;
+      margin-top: 20px;
+      pointer-events: auto;
+    }
 
-.close .heart {
-  opacity: 0;
-  animation: none;
-}
+    .letter-top {
+      font-family: "Cormorant Garamond", serif;
+      color: var(--deep-rose);
+      font-size: 25px;
+      margin-bottom: 25px;
+    }
 
-.a1 {
-  left: 20%;
-  transform: scale(.6);
-  animation: slideUp 4s linear 1, sideSway 2s ease-in-out 4 alternate;
-  animation-fill-mode: forwards;
-  animation-delay: .7s;
-}
+    .letter-lines {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(19px, 4vw, 23px);
+      line-height: 1.8;
+      color: #79545d;
+      font-weight: 400;
+    }
 
-.a2 {
-  left: 55%;
-  transform: scale(1);
-  animation: slideUp 5s linear 1, sideSway 4s ease-in-out 2 alternate;
-  animation-fill-mode: forwards;
-  animation-delay: .7s;
-}
+    .letter-lines p {
+      margin-bottom: 15px;
+    }
 
-.a3 {
-  left: 10%;
-  transform: scale(.8);
-  animation: slideUp 7s linear 1, sideSway 2s ease-in-out 6 alternate;
-  animation-fill-mode: forwards;
-  animation-delay: .7s;
-}
+    .letter-lines p:last-child {
+      margin-bottom: 0;
+    }
 
-@keyframes slideUp {
-  0% { top: 0; }
-  100% { top: -600px; }
-}
+    .small-divider {
+      width: 35px;
+      height: 1px;
+      background: var(--dusty-pink);
+      margin: 27px auto;
+    }
 
-@keyframes sideSway {
-  0% { margin-left: 0; }
-  100% { margin-left: 50px; }
-}
+    /* Sealed audio message */
 
-body {
-  background-color: #f0e6f6;
-  margin: 0;
-  min-height: 100vh;
-}
+    .audio-section {
+      margin-top: 32px;
+    }
 
-.envlope-wrapper {
-  height: 380px;
-}
+    .audio-label {
+      font-size: 10px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 15px;
+    }
 
-.reset {
-  text-align: center;
-}
+    .audio-seal {
+      border: 1px solid #e3c1c8;
+      background: #fbf0f1;
+      color: var(--deep-rose);
+      padding: 13px 22px;
+      border-radius: 30px;
+      font-family: "DM Sans", sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
 
-.reset button {
-  font-weight: 800;
-  transition: all .1s linear;
-  background: transparent;
-  border: 2px solid #d9534f;
-  border-radius: 4px;
-  color: #d9534f;
-  font-size: 14px;
-  text-transform: uppercase;
-  margin: 5px;
-  padding: 10px;
-  min-width: 120px;
-  cursor: pointer;
-}
+    .audio-seal:hover {
+      background: #f2dfe3;
+      transform: translateY(-2px);
+    }
 
-.reset button:hover {
-  background: #d9534f;
-  color: white;
-}
-</style>
+    .audio-player {
+      display: none;
+      margin: 18px auto 0;
+      width: 100%;
+      max-width: 330px;
+    }
+
+    .audio-player.visible {
+      display: block;
+      animation: fadeIn 0.7s ease;
+    }
+
+    audio {
+      width: 100%;
+      height: 42px;
+    }
+
+    /* Final message */
+
+    .ending {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: all 0.8s ease;
+      max-height: 0;
+      overflow: hidden;
+    }
+
+    .ending.visible {
+      opacity: 1;
+      transform: translateY(0);
+      max-height: 300px;
+      margin-top: 30px;
+    }
+
+    .ending-message {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(23px, 5vw, 29px);
+      color: var(--deep-rose);
+      font-style: italic;
+      line-height: 1.5;
+      margin-bottom: 24px;
+    }
+
+    .next-button {
+      display: inline-block;
+      text-decoration: none;
+      background: var(--deep-rose);
+      color: white;
+      padding: 14px 25px;
+      border-radius: 30px;
+      font-size: 11px;
+      letter-spacing: 0.8px;
+      transition: all 0.3s ease;
+    }
+
+    .next-button:hover {
+      background: #70414c;
+      transform: translateY(-2px);
+      box-shadow: 0 7px 18px rgba(134, 81, 93, 0.18);
+    }
+
+    .footer {
+      margin-top: 38px;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 16px;
+      color: #b58d95;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding-top: 45px;
+      }
+
+      .intro {
+        margin-bottom: 38px;
+      }
+
+      .letter {
+        padding: 30px 20px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
 </head>
 
 <body>
+  <main class="page">
 
-<div class="envlope-wrapper">
-  <div id="envelope" class="close">
+    <p class="eyebrow">A little something for you</p>
+    <h1>For my Gitanjali ♡</h1>
+    <p class="intro">Some things are better said in a letter.</p>
 
-    <div class="front flap"></div>
-    <div class="front pocket"></div>
-
-    <div class="letter">
-      <div class="words line1">To: Crush</div>
-      <div class="words line2">Dear crush, you are so beautiful</div>
-      <div class="words line3">That every time I see you</div>
-      <div class="words line4">my world stops,</div>
+    <div class="envelope-area">
+      <div class="envelope" id="envelope" role="button"
+           tabindex="0" aria-label="Open your letter">
+        <div class="envelope-flap"></div>
+        <div class="envelope-front"></div>
+        <div class="seal">G</div>
+      </div>
     </div>
 
-    <div class="hearts">
-      <div class="heart a1"></div>
-      <div class="heart a2"></div>
-      <div class="heart a3"></div>
-    </div>
+    <p class="envelope-hint" id="hint">Tap the envelope to open it</p>
 
-  </div>
-</div>
+    <section class="letter" id="letter">
+      <div class="letter-top">To my milady,</div>
 
-<div class="reset">
-  <button id="open">Open</button>
-  <button id="reset">Close</button>
-</div>
+      <div class="letter-lines">
+        <p>If i could write everything i feel in this letter, maybe it will never end at all.</p>
 
-<script>
-const envelope = document.getElementById("envelope");
-const openButton = document.getElementById("open");
-const resetButton = document.getElementById("reset");
+        <p>You make every moment worth it.</p>
 
-function openEnvelope() {
-  envelope.classList.add("open");
-  envelope.classList.remove("close");
-}
+        <p>You are the shine i never knew i needed.</p>
+      </div>
 
-function closeEnvelope() {
-  envelope.classList.add("close");
-  envelope.classList.remove("open");
-}
+      <div class="small-divider"></div>
 
-envelope.addEventListener("click", openEnvelope);
-openButton.addEventListener("click", openEnvelope);
-resetButton.addEventListener("click", closeEnvelope);
-</script>
+      <div class="audio-section">
+        <p class="audio-label">A little secret message</p>
 
+        <button class="audio-seal" id="unlockAudio">
+          ♡ &nbsp; Unlock your voice message
+        </button>
+
+        <div class="audio-player" id="audioPlayer">
+          <!-- Put your voice recording in the same folder as this HTML file.
+               Name it voice-note.mp3, or change the source below. -->
+          <audio id="voiceNote" controls preload="none">
+            <source src="voice-note.mp3" type="audio/mpeg">
+            Your browser does not support audio playback.
+          </audio>
+        </div>
+      </div>
+
+      <div class="ending" id="ending">
+        <div class="small-divider"></div>
+
+        <p class="ending-message">
+          I adore you so much, more than i'd like to mention.
+        </p>
+
+        <!-- Change next.html to the filename of your next page if needed. -->
+        <a href="next.html" class="next-button">
+          Come with me to the next page →
+        </a>
+      </div>
+    </section>
+
+    <p class="footer">Made with love, just for you.</p>
+
+  </main>
+
+  <script>
+    const envelope = document.getElementById("envelope");
+    const letter = document.getElementById("letter");
+    const hint = document.getElementById("hint");
+    const unlockAudio = document.getElementById("unlockAudio");
+    const audioPlayer = document.getElementById("audioPlayer");
+    const voiceNote = document.getElementById("voiceNote");
+    const ending = document.getElementById("ending");
+
+    let isOpen = false;
+    let audioUnlocked = false;
+
+    function openLetter() {
+      if (isOpen) return;
+
+      isOpen = true;
+      envelope.classList.add("open");
+      hint.textContent = "A letter, written just for you ♡";
+
+      setTimeout(() => {
+        letter.classList.add("visible");
+      }, 500);
+    }
+
+    envelope.addEventListener("click", openLetter);
+
+    envelope.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openLetter();
+      }
+    });
+
+    unlockAudio.addEventListener("click", () => {
+      if (audioUnlocked) return;
+
+      audioUnlocked = true;
+      audioPlayer.classList.add("visible");
+      unlockAudio.textContent = "♡ Your voice message is unlocked";
+      unlockAudio.disabled = true;
+      unlockAudio.style.cursor = "default";
+      unlockAudio.style.opacity = "0.75";
+
+      ending.classList.add("visible");
+    });
+  </script>
 </body>
 </html>
