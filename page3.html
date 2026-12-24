@@ -532,7 +532,7 @@ footer {
   <p class="game-message" id="heartMessage">Ready when you are, Milady.</p>
 
   <div class="center" style="margin-top:17px">
-    <button class="primary-btn" id="startHearts">Start the little game ♡</button>
+    <button class="primary-btn" id="startHearts" type="button">Start the little game ♡</button>
   </div>
 
   <div class="feedback" id="heartReward">
@@ -541,7 +541,7 @@ footer {
       That's because you already had one piece of mine with you.
       And that makes ten. ♡
     </p>
-    <button class="primary-btn continue" onclick="showStage(2)">
+    <button class="primary-btn continue" type="button" onclick="showStage(2)">
       On to the next challenge →
     </button>
   </div>
@@ -586,11 +586,11 @@ footer {
   <div class="progress"><div class="progress-fill" id="noteProgress"></div></div>
 
   <div class="note-hunt" id="noteHunt">
-    <button class="hidden-heart" aria-label="Find hidden note 1">♡</button>
-    <button class="hidden-heart" aria-label="Find hidden note 2">♡</button>
-    <button class="hidden-heart" aria-label="Find hidden note 3">♡</button>
-    <button class="hidden-heart" aria-label="Find hidden note 4">♡</button>
-    <button class="hidden-heart" aria-label="Find hidden note 5">♡</button>
+    <button class="hidden-heart" type="button" aria-label="Find hidden note 1">♡</button>
+    <button class="hidden-heart" type="button" aria-label="Find hidden note 2">♡</button>
+    <button class="hidden-heart" type="button" aria-label="Find hidden note 3">♡</button>
+    <button class="hidden-heart" type="button" aria-label="Find hidden note 4">♡</button>
+    <button class="hidden-heart" type="button" aria-label="Find hidden note 5">♡</button>
   </div>
 
   <p class="hunt-hint">Look carefully. A little heart might be hiding anywhere. ♡</p>
@@ -599,7 +599,7 @@ footer {
 
   <div class="feedback" id="memoryReward">
     You found every little memory, Milady. I hope you smiled at a few of them. ♡
-    <button class="primary-btn continue" onclick="showStage(5)">
+    <button class="primary-btn continue" type="button" onclick="showStage(5)">
       See your final surprise →
     </button>
   </div>
@@ -617,7 +617,6 @@ footer {
   </div>
 
   <div class="photo-frame">
-    <!-- Replace manasvi-photo.jpg with her picture's filename -->
     <img
       src="manasvi-photo.jpg"
       alt="A picture of you"
@@ -631,7 +630,6 @@ footer {
   <p class="photo-caption">All along, you were the only ice cream! ♡</p>
 
   <div class="center">
-    <!-- Change page4.html if your next page has a different filename -->
     <a class="next-link" href="page4.html">
       Come with me to the next page, Milady! →
     </a>
@@ -643,24 +641,23 @@ footer {
 </main>
 
 <script>
-/* ---------------------------
-   PAGE NAVIGATION
----------------------------- */
+/* PAGE NAVIGATION */
 
 function showStage(number) {
   document.querySelectorAll(".stage").forEach(stage => {
     stage.classList.remove("active");
   });
 
-  document.getElementById("stage" + number).classList.add("active");
+  const nextStage = document.getElementById("stage" + number);
 
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  if (nextStage) {
+    nextStage.classList.add("active");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
 }
 
 
-/* ---------------------------
-   GAME 1: CATCH NINE HEARTS
----------------------------- */
+/* GAME 1: CATCH NINE HEARTS */
 
 const gameArea = document.getElementById("gameArea");
 const basket = document.getElementById("basket");
@@ -673,24 +670,23 @@ const startHearts = document.getElementById("startHearts");
 let caught = 0;
 let heartRunning = false;
 let fallingHeart = null;
-let heartY = -30;
+let heartY = -35;
 let heartX = 100;
-let heartSpeed = 2.2;
 let lastFrame = 0;
-let animationFrame = null;
 
 function moveBasket(clientX) {
   const rect = gameArea.getBoundingClientRect();
   let x = clientX - rect.left;
+
   x = Math.max(40, Math.min(rect.width - 40, x));
   basket.style.left = x + "px";
 }
 
-gameArea.addEventListener("pointermove", event => {
+gameArea.addEventListener("pointerdown", event => {
   if (heartRunning) moveBasket(event.clientX);
 });
 
-gameArea.addEventListener("pointerdown", event => {
+gameArea.addEventListener("pointermove", event => {
   if (heartRunning) moveBasket(event.clientX);
 });
 
@@ -699,7 +695,7 @@ function createFallingHeart() {
 
   fallingHeart = document.createElement("div");
   fallingHeart.className = "falling-heart";
-  fallingHeart.textContent = "♥";
+  fallingHeart.textContent = "♡";
 
   const maxX = Math.max(40, gameArea.clientWidth - 40);
   heartX = 25 + Math.random() * (maxX - 25);
@@ -712,13 +708,14 @@ function createFallingHeart() {
 }
 
 function updateHeartGame(timestamp) {
-  if (!heartRunning) return;
+  if (!heartRunning || !fallingHeart) return;
 
   if (!lastFrame) lastFrame = timestamp;
+
   const delta = Math.min((timestamp - lastFrame) / 16.67, 2);
   lastFrame = timestamp;
 
-  heartY += heartSpeed * delta;
+  heartY += 2.5 * delta;
   fallingHeart.style.top = heartY + "px";
 
   const heartRect = fallingHeart.getBoundingClientRect();
@@ -732,13 +729,14 @@ function updateHeartGame(timestamp) {
 
   if (touching) {
     caught++;
+
     heartCounter.textContent = caught + " / 10 heart pieces";
     heartProgress.style.width = (caught / 10 * 100) + "%";
 
     fallingHeart.remove();
     fallingHeart = null;
 
-    if (caught === 9) {
+    if (caught >= 9) {
       heartRunning = false;
       heartMessage.textContent = "You caught them all! Or did you? ♡";
       startHearts.style.display = "none";
@@ -750,14 +748,13 @@ function updateHeartGame(timestamp) {
     createFallingHeart();
   }
 
-  // If she misses, the same heart returns from the top.
   if (heartY > gameArea.clientHeight) {
     heartY = -35;
     heartX = 25 + Math.random() * (gameArea.clientWidth - 50);
     fallingHeart.style.left = heartX + "px";
   }
 
-  animationFrame = requestAnimationFrame(updateHeartGame);
+  requestAnimationFrame(updateHeartGame);
 }
 
 startHearts.addEventListener("click", () => {
@@ -766,6 +763,7 @@ startHearts.addEventListener("click", () => {
   caught = 0;
   heartRunning = true;
   lastFrame = 0;
+
   startHearts.style.display = "none";
   heartMessage.textContent = "Catch them, Milady!";
   heartCounter.textContent = "0 / 10 heart pieces";
@@ -773,13 +771,11 @@ startHearts.addEventListener("click", () => {
   heartReward.classList.remove("show");
 
   createFallingHeart();
-  animationFrame = requestAnimationFrame(updateHeartGame);
+  requestAnimationFrame(updateHeartGame);
 });
 
 
-/* ---------------------------
-   GAME 2: FOOD QUIZ
----------------------------- */
+/* GAME 2: FOOD QUIZ */
 
 const foodAnswers = [
   { text: "Shev puri", correct: true },
@@ -795,43 +791,45 @@ const foodFeedback = document.getElementById("foodFeedback");
 foodAnswers.forEach(answer => {
   const button = document.createElement("button");
   button.className = "option";
+  button.type = "button";
   button.textContent = answer.text;
 
   button.addEventListener("click", () => {
     if (answer.correct) {
       button.classList.add("correct");
+
       foodFeedback.innerHTML =
         'THAT\'S RIGHT! You know your priorities, Milady. ♡' +
-        '<button class="primary-btn continue" onclick="showStage(3)">Next question →</button>';
-    } else if (answer.text === "Me. ♡") {
-      button.classList.add("wrong");
-      foodFeedback.textContent =
-        "GOODNESS… PLAY THE GAME PROPERLY! I AIN'T YOUR FOOD.";
+        '<button class="primary-btn continue" type="button" onclick="showStage(3)">Next question →</button>';
+
+      foodOptions.querySelectorAll("button").forEach(b => {
+        b.disabled = true;
+      });
     } else {
       button.classList.add("wrong");
-      foodFeedback.textContent =
-        "Nuh-uh, Milady. W-wait… did you change your preference?!";
-    }
 
-    foodFeedback.classList.add("show");
+      if (answer.text === "Me. ♡") {
+        foodFeedback.textContent =
+          "GOODNESS… PLAY THE GAME PROPERLY! I AIN'T YOUR FOOD.";
+      } else {
+        foodFeedback.textContent =
+          "Nuh-uh, Milady. W-wait… did you change your preference?!";
+      }
 
-    if (!answer.correct) {
       setTimeout(() => {
         button.classList.remove("wrong");
         foodFeedback.classList.remove("show");
       }, 2300);
-    } else {
-      foodOptions.querySelectorAll("button").forEach(b => b.disabled = true);
     }
+
+    foodFeedback.classList.add("show");
   });
 
   foodOptions.appendChild(button);
 });
 
 
-/* ---------------------------
-   GAME 3: PERSONAL QUIZ
----------------------------- */
+/* GAME 3: PERSONAL QUIZ */
 
 const personalQuestions = [
   {
@@ -867,4 +865,14 @@ function loadPersonalQuestion() {
   const item = personalQuestions[currentQuestion];
 
   personalCount.textContent =
-    "Question " + (
+    "Question " + (currentQuestion + 1) + " of 4";
+
+  personalQuestion.textContent = item.question;
+  personalOptions.innerHTML = "";
+  personalFeedback.innerHTML = "";
+  personalFeedback.classList.remove("show");
+
+  item.options.forEach(option => {
+    const button = document.createElement("button");
+    button.className = "option";
+    button.type 
