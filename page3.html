@@ -854,25 +854,211 @@ const personalQuestions = [
   }
 ];
 
-let currentQuestion = 0;
 
-const personalQuestion = document.getElementById("personalQuestion");
-const personalOptions = document.getElementById("personalOptions");
-const personalFeedback = document.getElementById("personalFeedback");
-const personalCount = document.getElementById("personalCount");
+let currentQuestion = 0;
 
 function loadPersonalQuestion() {
   const item = personalQuestions[currentQuestion];
 
   personalCount.textContent =
-    "Question " + (currentQuestion + 1) + " of 4";
+    "Question " + (currentQuestion + 1) + " of " + personalQuestions.length;
 
   personalQuestion.textContent = item.question;
   personalOptions.innerHTML = "";
-  personalFeedback.innerHTML = "";
-  personalFeedback.classList.remove("show");
 
   item.options.forEach(option => {
     const button = document.createElement("button");
-    button.className = "option";
-    button.type 
+    button.textContent = option;
+
+    button.addEventListener("click", () => {
+      if (option === item.correct) {
+        currentQuestion++;
+
+        if (currentQuestion < personalQuestions.length) {
+          loadPersonalQuestion();
+        } else {
+          showStage("notesStage");
+        }
+      } else {
+        personalFeedback.textContent =
+          "Milady, you're growing up on me! Come tell me later if your preferences have changed, so I can keep up to dateee!";
+      }
+    });
+
+    personalOptions.appendChild(button);
+  });
+}
+
+function startPersonalQuiz() {
+  currentQuestion = 0;
+  personalFeedback.textContent = "";
+  loadPersonalQuestion();
+}
+
+function showStage(stageId) {
+  document.querySelectorAll(".stage").forEach(stage => {
+    stage.classList.remove("active");
+  });
+
+  document.getElementById(stageId).classList.add("active");
+}
+
+// FOOD QUIZ
+function checkFood(answer) {
+  const feedback = document.getElementById("foodFeedback");
+
+  if (answer === "Shev puri") {
+    feedback.textContent = "Correct, Milady! You know your food!";
+    setTimeout(() => showStage("personalStage"), 1200);
+  } else if (answer === "Me") {
+    feedback.textContent =
+      "GOODNESS… PLAY THE GAME PROPERLY! I AIN'T YOUR FOOD.";
+  } else {
+    feedback.textContent =
+      "Nuh-uh, Milady. W-wait… did you change your preference?!";
+  }
+}
+
+// HEART CATCHING GAME
+let heartsCaught = 0;
+let heartRunning = false;
+let heartInterval;
+
+function startHeartGame() {
+  heartsCaught = 0;
+  heartRunning = true;
+
+  const area = document.getElementById("gameArea");
+  const count = document.getElementById("heartCount");
+
+  if (!area || !count) return;
+
+  area.innerHTML = `
+    <div id="basket">♡</div>
+  `;
+
+  count.textContent = "0 / 9";
+
+  const basket = document.getElementById("basket");
+
+  area.onpointermove = function(event) {
+    const rect = area.getBoundingClientRect();
+    basket.style.left = (event.clientX - rect.left) + "px";
+  };
+
+  area.onpointerdown = function(event) {
+    const rect = area.getBoundingClientRect();
+    basket.style.left = (event.clientX - rect.left) + "px";
+  };
+
+  clearInterval(heartInterval);
+
+  heartInterval = setInterval(() => {
+    if (!heartRunning) return;
+
+    const heart = document.createElement("div");
+    heart.textContent = "♥";
+    heart.style.position = "absolute";
+    heart.style.top = "0px";
+    heart.style.left = Math.random() * Math.max(20, area.clientWidth - 30) + "px";
+    heart.style.fontSize = "25px";
+    heart.style.color = "#c87991";
+
+    area.appendChild(heart);
+
+    let position = 0;
+
+    const fall = setInterval(() => {
+      if (!heartRunning) {
+        clearInterval(fall);
+        heart.remove();
+        return;
+      }
+
+      position += 3;
+      heart.style.top = position + "px";
+
+      const heartRect = heart.getBoundingClientRect();
+      const basketRect = basket.getBoundingClientRect();
+
+      if (
+        heartRect.bottom >= basketRect.top &&
+        heartRect.left < basketRect.right &&
+        heartRect.right > basketRect.left
+      ) {
+        heartsCaught++;
+        count.textContent = heartsCaught + " / 9";
+        heart.remove();
+        clearInterval(fall);
+
+        if (heartsCaught >= 9) {
+          heartRunning = false;
+          clearInterval(heartInterval);
+
+          setTimeout(() => {
+            document.getElementById("heartMessage").textContent =
+              "Milady, your task was to catch ten pieces of a heart, but you caught only nine. That's because you already had one piece of mine with you. And that makes ten.";
+
+            showStage("heartMessageStage");
+          }, 500);
+        }
+
+        return;
+      }
+
+      if (position > area.clientHeight) {
+        heart.remove();
+        clearInterval(fall);
+      }
+    }, 30);
+  }, 1000);
+}
+
+// HIDDEN LOVE NOTES
+function openNote(number) {
+  const image = document.getElementById("chatImage");
+  const note = document.getElementById("notePopup");
+
+  image.src = "chat-" + number + ".jpg";
+  note.style.display = "flex";
+}
+
+function closeNote() {
+  document.getElementById("notePopup").style.display = "none";
+}
+
+// FINAL REVEAL
+function showFinalReveal() {
+  showStage("finalStage");
+}
+
+// START BUTTONS
+document.addEventListener("DOMContentLoaded", function() {
+  const startButton = document.getElementById("startButton");
+
+  if (startButton) {
+    startButton.addEventListener("click", function() {
+      showStage("heartStage");
+      startHeartGame();
+    });
+  }
+
+  const foodButton = document.getElementById("foodStartButton");
+
+  if (foodButton) {
+    foodButton.addEventListener("click", function() {
+      showStage("foodStage");
+    });
+  }
+
+  const personalButton = document.getElementById("personalStartButton");
+
+  if (personalButton) {
+    personalButton.addEventListener("click", function() {
+      startPersonalQuiz();
+    });
+  }
+});
+</script>
+</body>
+</html>
