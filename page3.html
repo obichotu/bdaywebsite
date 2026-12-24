@@ -257,9 +257,9 @@ button {
   </div>
 
   <img class="final-picture" src="manasvi-photo.jpg"
-    alt="A special picture of you">
+    alt="A special picture of you that i love">
 
-  <h2>All along, you were the only ice cream!</h2>
+  <h2>All along, you were the only icecream!</h2>
 
   <p class="description">
     I hope you know how special you are to me, Milady. ♡
@@ -374,7 +374,7 @@ function startHeartGame() {
         heartsCaught++;
 
         document.getElementById("heartCounter").textContent =
-          heartsCaught + " / 9 heart pieces";
+          heartsCaught + " / 10 heart pieces";
 
         heart.remove();
         clearInterval(fall);
@@ -471,9 +471,15 @@ function loadPersonalQuestion() {
 
   document.getElementById("personalFeedback").textContent = "";
 
-  var options = document.getElementById("personalOptions");
-  options.innerHTML = "";
+  var options =
+document.getElementById("personalOptions");
 
+if (!options) {
+  alert("The answer area is missing!");
+  return;
+}
+
+options.innerHTML = "";
   item.options.forEach(function(option) {
     var button = document.createElement("button");
     button.className = "option-btn";
