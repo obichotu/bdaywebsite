@@ -1,0 +1,878 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Adventure, Milady ♡</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --ivory: #fffaf7;
+  --blush: #f5e6e9;
+  --pink: #e6c1c9;
+  --rose: #bd8492;
+  --deep: #86515d;
+  --ink: #684850;
+  --white: #fff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 15% 10%, #fffdfc 0, transparent 35%),
+    radial-gradient(circle at 90% 80%, #f0dce1 0, transparent 35%),
+    var(--blush);
+  color: var(--ink);
+  font-family: "DM Sans", sans-serif;
+  padding: 35px 16px 55px;
+}
+
+button {
+  font: inherit;
+}
+
+.page {
+  width: 100%;
+  max-width: 700px;
+  margin: auto;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.eyebrow {
+  color: var(--rose);
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+h1, h2, h3 {
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 500;
+  color: var(--deep);
+}
+
+h1 {
+  font-size: clamp(38px, 9vw, 58px);
+}
+
+.subtitle {
+  font-size: 13px;
+  color: #a47b83;
+  margin-top: 8px;
+}
+
+.stage {
+  display: none;
+  background: rgba(255,250,247,.92);
+  border: 1px solid rgba(189,132,146,.24);
+  border-radius: 12px;
+  padding: clamp(22px, 5vw, 38px);
+  box-shadow: 0 15px 45px rgba(134,81,93,.08);
+  animation: appear .6s ease both;
+}
+
+.stage.active {
+  display: block;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.stage-number {
+  color: var(--rose);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 10px;
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+.stage h2 {
+  text-align: center;
+  font-size: clamp(29px, 7vw, 39px);
+  margin-bottom: 9px;
+}
+
+.description {
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #98747b;
+  margin: 0 auto 25px;
+  max-width: 460px;
+}
+
+.primary-btn {
+  display: inline-block;
+  border: 0;
+  border-radius: 30px;
+  padding: 13px 24px;
+  background: var(--deep);
+  color: white;
+  font-size: 12px;
+  letter-spacing: .5px;
+  cursor: pointer;
+  transition: .25s ease;
+}
+
+.primary-btn:hover {
+  background: #70414c;
+  transform: translateY(-2px);
+}
+
+.primary-btn:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.center {
+  text-align: center;
+}
+
+.progress {
+  width: 100%;
+  height: 6px;
+  background: #f0dfe3;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 18px 0;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--rose);
+  border-radius: 20px;
+  transition: width .3s ease;
+}
+
+.counter {
+  color: var(--rose);
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+/* HEART GAME */
+
+.game-area {
+  position: relative;
+  width: 100%;
+  height: 340px;
+  background: linear-gradient(180deg, #fff4f3, #f8e7e9);
+  border: 1px solid #efd9de;
+  border-radius: 12px;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+}
+
+.game-instructions {
+  font-size: 11px;
+  text-align: center;
+  color: #a47b83;
+  margin-top: 12px;
+}
+
+.falling-heart {
+  position: absolute;
+  top: -35px;
+  font-size: 27px;
+  filter: drop-shadow(0 3px 3px #d6aab5);
+  pointer-events: none;
+}
+
+.basket {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 75px;
+  height: 35px;
+  border: 3px solid #b87989;
+  border-top: 0;
+  border-radius: 0 0 25px 25px;
+  background: rgba(230,193,201,.5);
+  display: grid;
+  place-items: center;
+  color: var(--deep);
+  font-size: 20px;
+  pointer-events: none;
+}
+
+.game-message {
+  min-height: 25px;
+  margin-top: 14px;
+  text-align: center;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 19px;
+  color: var(--deep);
+}
+
+/* QUIZZES */
+
+.question-card {
+  text-align: center;
+}
+
+.question-count {
+  color: var(--rose);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.question-text {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(26px, 6vw, 34px);
+  color: var(--deep);
+  margin-bottom: 23px;
+}
+
+.options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 11px;
+  max-width: 460px;
+  margin: 0 auto;
+}
+
+.option {
+  border: 1px solid #e8cbd1;
+  border-radius: 9px;
+  background: #fff8f6;
+  color: var(--deep);
+  padding: 16px 10px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: .2s ease;
+  min-height: 53px;
+}
+
+.option:hover {
+  background: #f5e3e7;
+  border-color: var(--rose);
+  transform: translateY(-2px);
+}
+
+.option:disabled {
+  cursor: default;
+}
+
+.option.wrong {
+  background: #f7e6e6;
+  border-color: #d9a3a3;
+}
+
+.option.correct {
+  background: #e9eee5;
+  border-color: #a6b99d;
+  color: #53684d;
+}
+
+.feedback {
+  display: none;
+  margin: 22px auto 0;
+  max-width: 440px;
+  padding: 17px;
+  border-radius: 9px;
+  background: #fbf0f1;
+  color: var(--deep);
+  font-family: "Cormorant Garamond", serif;
+  font-size: 21px;
+  line-height: 1.45;
+  animation: appear .35s ease;
+}
+
+.feedback.show {
+  display: block;
+}
+
+.feedback .continue {
+  display: block;
+  margin: 15px auto 0;
+  font-family: "DM Sans", sans-serif;
+  font-size: 11px;
+}
+
+/* HIDDEN NOTES */
+
+.note-hunt {
+  position: relative;
+  min-height: 360px;
+  border-radius: 12px;
+  border: 1px solid #efd9de;
+  background:
+    radial-gradient(circle at 20% 20%, #fff 0 2px, transparent 3px),
+    radial-gradient(circle at 80% 65%, #fff 0 2px, transparent 3px),
+    linear-gradient(145deg, #fff4f3, #f4e1e5);
+  overflow: hidden;
+}
+
+.hidden-heart {
+  position: absolute;
+  border: 0;
+  background: transparent;
+  font-size: 27px;
+  cursor: pointer;
+  padding: 8px;
+  transition: transform .2s ease;
+  filter: drop-shadow(0 3px 3px rgba(134,81,93,.15));
+}
+
+.hidden-heart:hover {
+  transform: scale(1.3);
+}
+
+.hidden-heart.found {
+  opacity: .22;
+  pointer-events: none;
+  filter: grayscale(1);
+}
+
+.hidden-heart:nth-child(1) { top: 13%; left: 12%; }
+.hidden-heart:nth-child(2) { top: 30%; right: 14%; }
+.hidden-heart:nth-child(3) { top: 58%; left: 24%; }
+.hidden-heart:nth-child(4) { bottom: 12%; right: 18%; }
+.hidden-heart:nth-child(5) { top: 44%; left: 69%; }
+
+.hunt-hint {
+  text-align: center;
+  font-size: 11px;
+  color: #a47b83;
+  margin: 12px 0 18px;
+}
+
+.memory-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.memory-card {
+  background: #fff;
+  padding: 9px;
+  border: 1px solid #ead4d9;
+  border-radius: 8px;
+  box-shadow: 0 5px 15px rgba(134,81,93,.06);
+}
+
+.memory-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: contain;
+  background: #fbf0f1;
+  border-radius: 4px;
+}
+
+.memory-card p {
+  text-align: center;
+  color: var(--rose);
+  font-family: "Cormorant Garamond", serif;
+  font-size: 17px;
+  margin-top: 7px;
+}
+
+/* FINAL REVEAL */
+
+.final-note {
+  margin: 18px auto;
+  padding: 23px 18px;
+  background: #fff3f2;
+  border: 1px solid #ecd4d9;
+  border-radius: 10px;
+  text-align: center;
+  color: var(--deep);
+}
+
+.final-note h2 {
+  font-size: clamp(27px, 7vw, 38px);
+  line-height: 1.1;
+}
+
+.final-note p {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 22px;
+  margin-top: 10px;
+}
+
+.photo-frame {
+  width: 100%;
+  max-width: 350px;
+  margin: 25px auto 12px;
+  padding: 10px;
+  background: white;
+  border: 1px solid #e8cbd1;
+  box-shadow: 0 10px 25px rgba(134,81,93,.1);
+  transform: rotate(-1deg);
+}
+
+.photo-frame img {
+  width: 100%;
+  display: block;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  background: #f8e9ec;
+}
+
+.photo-placeholder {
+  min-height: 260px;
+  display: grid;
+  place-items: center;
+  padding: 25px;
+  text-align: center;
+  background: #f8e9ec;
+  color: #a47b83;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 22px;
+}
+
+.photo-caption {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(25px, 6vw, 34px);
+  font-style: italic;
+  color: var(--deep);
+  text-align: center;
+  line-height: 1.25;
+  margin: 18px auto 27px;
+}
+
+.next-link {
+  display: inline-block;
+  text-decoration: none;
+  background: var(--deep);
+  color: white;
+  padding: 14px 25px;
+  border-radius: 30px;
+  font-size: 12px;
+  transition: .2s ease;
+}
+
+.next-link:hover {
+  background: #70414c;
+  transform: translateY(-2px);
+}
+
+footer {
+  text-align: center;
+  color: #b58d95;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 17px;
+  margin-top: 32px;
+}
+
+@media (max-width: 430px) {
+  body { padding: 25px 12px 40px; }
+  .stage { padding: 23px 16px; }
+  .game-area { height: 320px; }
+  .options { gap: 8px; }
+  .option { padding: 14px 7px; font-size: 12px; }
+  .memory-list { gap: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+<main class="page">
+
+<header>
+  <p class="eyebrow">A little birthday adventure</p>
+  <h1>For Milady ♡</h1>
+  <p class="subtitle">A few little challenges, made just for you.</p>
+</header>
+
+<!-- STAGE 1: HEART GAME -->
+<section class="stage active" id="stage1">
+  <p class="stage-number">01 — A little challenge</p>
+  <h2>Catch the heart pieces</h2>
+  <p class="description">
+    Your task, Milady, is to catch ten little pieces of a heart.
+    Move your basket and catch them as they fall.
+  </p>
+
+  <div class="counter" id="heartCounter">0 / 10 heart pieces</div>
+  <div class="progress"><div class="progress-fill" id="heartProgress"></div></div>
+
+  <div class="game-area" id="gameArea">
+    <div class="basket" id="basket">♡</div>
+  </div>
+
+  <p class="game-instructions">
+    Drag your basket left and right to catch the falling hearts.
+  </p>
+  <p class="game-message" id="heartMessage">Ready when you are, Milady.</p>
+
+  <div class="center" style="margin-top:17px">
+    <button class="primary-btn" id="startHearts" type="button">Start the little game ♡</button>
+  </div>
+
+  <div class="feedback" id="heartReward">
+    <p>
+      Milady, your task was to catch ten pieces of a heart, but you caught only nine.
+      That's because you already had one piece of mine with you.
+      And that makes ten. ♡
+    </p>
+    <button class="primary-btn continue" type="button" onclick="showStage(2)">
+      On to the next challenge →
+    </button>
+  </div>
+</section>
+
+<!-- STAGE 2: FOOD QUIZ -->
+<section class="stage" id="stage2">
+  <p class="stage-number">02 — A very important question</p>
+  <h2>What's your favourite?</h2>
+  <p class="description">Come on, Milady. Surely you know this one.</p>
+
+  <div class="question-card">
+    <p class="question-text">Which one is your favourite food?</p>
+    <div class="options" id="foodOptions"></div>
+    <div class="feedback" id="foodFeedback"></div>
+  </div>
+</section>
+
+<!-- STAGE 3: PERSONAL QUIZ -->
+<section class="stage" id="stage3">
+  <p class="stage-number">03 — How well do you know us?</p>
+  <h2>Let's see, Milady.</h2>
+  <p class="description">Four questions. Think carefully. I'm watching. ♡</p>
+
+  <div class="question-card">
+    <p class="question-count" id="personalCount">Question 1 of 4</p>
+    <p class="question-text" id="personalQuestion"></p>
+    <div class="options" id="personalOptions"></div>
+    <div class="feedback" id="personalFeedback"></div>
+  </div>
+</section>
+
+<!-- STAGE 4: HIDDEN LOVE NOTES -->
+<section class="stage" id="stage4">
+  <p class="stage-number">04 — Little memories</p>
+  <h2>Find the hidden love notes</h2>
+  <p class="description">
+    There are five little hearts hiding here. Tap each one to uncover a memory.
+  </p>
+
+  <div class="counter" id="noteCounter">0 / 5 memories found</div>
+  <div class="progress"><div class="progress-fill" id="noteProgress"></div></div>
+
+  <div class="note-hunt" id="noteHunt">
+    <button class="hidden-heart" type="button" aria-label="Find hidden note 1">♡</button>
+    <button class="hidden-heart" type="button" aria-label="Find hidden note 2">♡</button>
+    <button class="hidden-heart" type="button" aria-label="Find hidden note 3">♡</button>
+    <button class="hidden-heart" type="button" aria-label="Find hidden note 4">♡</button>
+    <button class="hidden-heart" type="button" aria-label="Find hidden note 5">♡</button>
+  </div>
+
+  <p class="hunt-hint">Look carefully. A little heart might be hiding anywhere. ♡</p>
+
+  <div class="memory-list" id="memoryList"></div>
+
+  <div class="feedback" id="memoryReward">
+    You found every little memory, Milady. I hope you smiled at a few of them. ♡
+    <button class="primary-btn continue" type="button" onclick="showStage(5)">
+      See your final surprise →
+    </button>
+  </div>
+</section>
+
+<!-- STAGE 5: FINAL REVEAL -->
+<section class="stage" id="stage5">
+  <p class="stage-number">Your final reward</p>
+  <h2>You did it, Milady!</h2>
+
+  <div class="final-note">
+    <h2>IM PROUD OF YOU, MANASVI SAN!</h2>
+    <p>You won the game!</p>
+    <p>And m- uh… here's the falooda ice cream I promised you.</p>
+  </div>
+
+  <div class="photo-frame">
+    <img
+      src="manasvi-photo.jpg"
+      alt="A picture of you"
+      onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+    >
+    <div class="photo-placeholder" style="display:none">
+      Her picture goes here ♡
+    </div>
+  </div>
+
+  <p class="photo-caption">All along, you were the only ice cream! ♡</p>
+
+  <div class="center">
+    <a class="next-link" href="page4.html">
+      Come with me to the next page, Milady! →
+    </a>
+  </div>
+</section>
+
+<footer>Made with love, just for you. ♡</footer>
+
+</main>
+
+<script>
+/* PAGE NAVIGATION */
+
+function showStage(number) {
+  document.querySelectorAll(".stage").forEach(stage => {
+    stage.classList.remove("active");
+  });
+
+  const nextStage = document.getElementById("stage" + number);
+
+  if (nextStage) {
+    nextStage.classList.add("active");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+}
+
+
+/* GAME 1: CATCH NINE HEARTS */
+
+const gameArea = document.getElementById("gameArea");
+const basket = document.getElementById("basket");
+const heartCounter = document.getElementById("heartCounter");
+const heartProgress = document.getElementById("heartProgress");
+const heartMessage = document.getElementById("heartMessage");
+const heartReward = document.getElementById("heartReward");
+const startHearts = document.getElementById("startHearts");
+
+let caught = 0;
+let heartRunning = false;
+let fallingHeart = null;
+let heartY = -35;
+let heartX = 100;
+let lastFrame = 0;
+
+function moveBasket(clientX) {
+  const rect = gameArea.getBoundingClientRect();
+  let x = clientX - rect.left;
+
+  x = Math.max(40, Math.min(rect.width - 40, x));
+  basket.style.left = x + "px";
+}
+
+gameArea.addEventListener("pointerdown", event => {
+  if (heartRunning) moveBasket(event.clientX);
+});
+
+gameArea.addEventListener("pointermove", event => {
+  if (heartRunning) moveBasket(event.clientX);
+});
+
+function createFallingHeart() {
+  if (fallingHeart) fallingHeart.remove();
+
+  fallingHeart = document.createElement("div");
+  fallingHeart.className = "falling-heart";
+  fallingHeart.textContent = "♡";
+
+  const maxX = Math.max(40, gameArea.clientWidth - 40);
+  heartX = 25 + Math.random() * (maxX - 25);
+  heartY = -35;
+
+  fallingHeart.style.left = heartX + "px";
+  fallingHeart.style.top = heartY + "px";
+
+  gameArea.appendChild(fallingHeart);
+}
+
+function updateHeartGame(timestamp) {
+  if (!heartRunning || !fallingHeart) return;
+
+  if (!lastFrame) lastFrame = timestamp;
+
+  const delta = Math.min((timestamp - lastFrame) / 16.67, 2);
+  lastFrame = timestamp;
+
+  heartY += 2.5 * delta;
+  fallingHeart.style.top = heartY + "px";
+
+  const heartRect = fallingHeart.getBoundingClientRect();
+  const basketRect = basket.getBoundingClientRect();
+
+  const touching =
+    heartRect.bottom >= basketRect.top &&
+    heartRect.top <= basketRect.bottom &&
+    heartRect.right >= basketRect.left &&
+    heartRect.left <= basketRect.right;
+
+  if (touching) {
+    caught++;
+
+    heartCounter.textContent = caught + " / 10 heart pieces";
+    heartProgress.style.width = (caught / 10 * 100) + "%";
+
+    fallingHeart.remove();
+    fallingHeart = null;
+
+    if (caught >= 9) {
+      heartRunning = false;
+      heartMessage.textContent = "You caught them all! Or did you? ♡";
+      startHearts.style.display = "none";
+      heartReward.classList.add("show");
+      return;
+    }
+
+    heartMessage.textContent = "One more little piece! ♡";
+    createFallingHeart();
+  }
+
+  if (heartY > gameArea.clientHeight) {
+    heartY = -35;
+    heartX = 25 + Math.random() * (gameArea.clientWidth - 50);
+    fallingHeart.style.left = heartX + "px";
+  }
+
+  requestAnimationFrame(updateHeartGame);
+}
+
+startHearts.addEventListener("click", () => {
+  if (heartRunning) return;
+
+  caught = 0;
+  heartRunning = true;
+  lastFrame = 0;
+
+  startHearts.style.display = "none";
+  heartMessage.textContent = "Catch them, Milady!";
+  heartCounter.textContent = "0 / 10 heart pieces";
+  heartProgress.style.width = "0%";
+  heartReward.classList.remove("show");
+
+  createFallingHeart();
+  requestAnimationFrame(updateHeartGame);
+});
+
+
+/* GAME 2: FOOD QUIZ */
+
+const foodAnswers = [
+  { text: "Shev puri", correct: true },
+  { text: "Idli", correct: false },
+  { text: "Dosa", correct: false },
+  { text: "Matki bhat", correct: false },
+  { text: "Me. ♡", correct: false }
+];
+
+const foodOptions = document.getElementById("foodOptions");
+const foodFeedback = document.getElementById("foodFeedback");
+
+foodAnswers.forEach(answer => {
+  const button = document.createElement("button");
+  button.className = "option";
+  button.type = "button";
+  button.textContent = answer.text;
+
+  button.addEventListener("click", () => {
+    if (answer.correct) {
+      button.classList.add("correct");
+
+      foodFeedback.innerHTML =
+        'THAT\'S RIGHT! You know your priorities, Milady. ♡' +
+        '<button class="primary-btn continue" type="button" onclick="showStage(3)">Next question →</button>';
+
+      foodOptions.querySelectorAll("button").forEach(b => {
+        b.disabled = true;
+      });
+    } else {
+      button.classList.add("wrong");
+
+      if (answer.text === "Me. ♡") {
+        foodFeedback.textContent =
+          "GOODNESS… PLAY THE GAME PROPERLY! I AIN'T YOUR FOOD.";
+      } else {
+        foodFeedback.textContent =
+          "Nuh-uh, Milady. W-wait… did you change your preference?!";
+      }
+
+      setTimeout(() => {
+        button.classList.remove("wrong");
+        foodFeedback.classList.remove("show");
+      }, 2300);
+    }
+
+    foodFeedback.classList.add("show");
+  });
+
+  foodOptions.appendChild(button);
+});
+
+
+/* GAME 3: PERSONAL QUIZ */
+
+const personalQuestions = [
+  {
+    question: "Who's more dramatic?",
+    options: ["Obi", "Chashmish San"],
+    correct: "Obi"
+  },
+  {
+    question: "Who's more clingy?",
+    options: ["Ray", "Manasvi"],
+    correct: "Ray"
+  },
+  {
+    question: "Who's more flirty?",
+    options: ["Manasvi", "Ray"],
+    correct: "Manasvi"
+  },
+  {
+    question: "What's your favourite ice cream?",
+    options: ["Amul Coffee Bar", "Falooda"],
+    correct: "Amul Coffee Bar"
+  }
+];
+
+let currentQuestion = 0;
+
+const personalQuestion = document.getElementById("personalQuestion");
+const personalOptions = document.getElementById("personalOptions");
+const personalFeedback = document.getElementById("personalFeedback");
+const personalCount = document.getElementById("personalCount");
+
+function loadPersonalQuestion() {
+  const item = personalQuestions[currentQuestion];
+
+  personalCount.textContent =
+    "Question " + (currentQuestion + 1) + " of 4";
+
+  personalQuestion.textContent = item.question;
+  personalOptions.innerHTML = "";
+  personalFeedback.innerHTML = "";
+  personalFeedback.classList.remove("show");
+
+  item.options.forEach(option => {
+    const button = document.createElement("button");
+    button.className = "option";
+    button.type 
