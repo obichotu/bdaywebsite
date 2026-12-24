@@ -5,13 +5,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A Little Adventure for Milady ♡</title>
-
 <style>
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
-  padding: 22px 15px;
+  padding: 20px 14px;
   min-height: 100vh;
   background: linear-gradient(145deg,#f8e8eb,#fff8f3);
   color: #704b57;
@@ -20,18 +19,16 @@ body {
 }
 
 .page { max-width: 560px; margin: auto; }
-
-header { padding: 15px 5px 20px; }
+header { padding: 12px 5px 20px; }
 
 .eyebrow {
   color: #b47c8c;
   font-size: 12px;
-  letter-spacing: 3px;
+  letter-spacing: 2px;
   text-transform: uppercase;
 }
 
 h1 { font-size: 32px; font-weight: normal; }
-
 h2 { font-size: 24px; font-weight: normal; }
 
 .subtitle,.description {
@@ -41,7 +38,7 @@ h2 { font-size: 24px; font-weight: normal; }
 
 .stage {
   display: none;
-  background: rgba(255,255,255,.8);
+  background: rgba(255,255,255,.85);
   border: 1px solid #f0d6dd;
   border-radius: 22px;
   padding: 25px 18px;
@@ -64,14 +61,19 @@ button {
   padding: 14px 18px;
   border: 1px solid #d9a9b8;
   border-radius: 30px;
+  font-size: 16px;
   background: #d9a9b8;
   color: white;
-  font-size: 15px;
 }
 
 .option-btn {
   background: #fff8f7;
   color: #805866;
+}
+
+button:disabled {
+  opacity: .4;
+  cursor: not-allowed;
 }
 
 .feedback {
@@ -106,7 +108,6 @@ button {
   color: #c78399;
   background: #fff8f7;
   font-size: 25px;
-  line-height: 30px;
 }
 
 .falling-heart {
@@ -116,11 +117,7 @@ button {
   font-size: 25px;
 }
 
-.game-instructions,.small-text {
-  font-size: 13px;
-  color: #a17b86;
-  line-height: 1.7;
-}
+.small-text { color: #a17b86; font-size: 13px; }
 
 .love-note {
   background: #fff4f4;
@@ -130,21 +127,37 @@ button {
   margin: 15px 0;
 }
 
-.hidden-hearts {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 12px;
-  margin: 20px 0;
+.treasure-map {
+  position: relative;
+  width: 100%;
+  height: 260px;
+  margin: 20px auto;
+  border-radius: 18px;
+  background: #fff9f7;
+  border: 1px dashed #edcbd5;
+  overflow: hidden;
 }
 
 .hidden-heart {
-  padding: 20px 5px;
-  border-radius: 15px;
-  border: 1px solid #edcbd5;
-  background: #fff6f6;
-  color: #b36e84;
-  font-size: 30px;
+  position: absolute;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #e8cbd3;
+  font-size: 23px;
+  opacity: .65;
 }
+
+.hidden-heart:active { transform: scale(1.4); }
+.hidden-heart.found { color: #c78399; opacity: 1; }
+
+.hidden-heart:nth-child(1) { top: 12%; left: 12%; }
+.hidden-heart:nth-child(2) { top: 65%; left: 75%; }
+.hidden-heart:nth-child(3) { top: 35%; left: 47%; }
+.hidden-heart:nth-child(4) { top: 75%; left: 23%; }
+.hidden-heart:nth-child(5) { top: 12%; left: 82%; }
 
 .chat-picture,.final-picture {
   max-width: 100%;
@@ -155,166 +168,157 @@ button {
 }
 
 .final-picture { width: 100%; }
+
+#notePopup {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: rgba(70,40,50,.85);
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.popup-card {
+  background: #fff8f7;
+  padding: 18px;
+  border-radius: 18px;
+  width: 100%;
+  max-width: 420px;
+}
 </style>
 </head>
-
 <body>
 <main class="page">
 
 <header>
-  <p class="eyebrow">A little birthday adventure</p>
-  <h1>For Milady ♡</h1>
-  <p class="subtitle">A few little challenges, made just for you.</p>
+<p class="eyebrow">A little birthday adventure</p>
+<h1>For Milady ♡</h1>
+<p class="subtitle">A few little challenges, made just for you.</p>
 </header>
 
 <section class="stage active" id="stage1">
-  <p class="eyebrow">01 — A little challenge</p>
-  <h2>Catch the heart pieces ♡</h2>
-  <p class="description">
-    Catch ten little pieces of a heart, Milady.
-    Move your basket and catch them as they fall.
-  </p>
-  <div class="counter" id="heartCounter">0 / 9 heart pieces</div>
-  <div id="gameArea">
-    <div id="basket">♡</div>
-  </div>
-  <p class="game-instructions" id="gameInstructions">
-    Tap Start, then drag your basket left and right.
-  </p>
-  <button class="primary-btn" id="startHearts" onclick="startHeartGame()">
-    Start the little game ♡
-  </button>
-  <p class="feedback" id="heartMessage"></p>
+<p class="eyebrow">01 — A little challenge</p>
+<h2>Catch the heart pieces ♡</h2>
+<p class="description">
+Catch ten little pieces of a heart, Milady.
+Move your basket and catch them as they fall.
+</p>
+<div class="counter" id="heartCounter">0 / 9 heart pieces</div>
+<div id="gameArea"><div id="basket">♡</div></div>
+<p class="small-text" id="gameInstructions">
+Tap Start, then drag your basket left and right.
+</p>
+<button class="primary-btn" id="startHearts" onclick="startHeartGame()">
+Start the little game ♡
+</button>
+<p class="feedback" id="heartMessage"></p>
 </section>
 
 <section class="stage" id="heartMessageStage">
-  <p class="eyebrow">A little secret</p>
-  <h2>You did it, Milady ♡</h2>
-  <div class="love-note">
-    Milady, your task was to catch ten pieces of a heart, but you caught only nine. That's because you already had one piece of mine with you. And that makes ten.
-  </div>
-  <button class="primary-btn" onclick="showStage('foodStage')">
-    Continue, Milady ♡
-  </button>
+<p class="eyebrow">A little secret</p>
+<h2>You did it, Milady ♡</h2>
+<div class="love-note">
+Milady, your task was to catch ten pieces of a heart, but you caught only nine. That's because you already had one piece of mine with you. And that makes ten.
+</div>
+<button class="primary-btn" onclick="showStage('foodStage')">
+Continue, Milady ♡
+</button>
 </section>
 
 <section class="stage" id="foodStage">
-  <p class="eyebrow">02 — Important question</p>
-  <h2>Time for a food quiz!</h2>
-  <p class="description">Which food would you choose, Milady?</p>
-
-  <button class="option-btn" onclick="checkFood('Shev puri')">Shev puri</button>
-  <button class="option-btn" onclick="checkFood('Idli')">Idli</button>
-  <button class="option-btn" onclick="checkFood('Dosa')">Dosa</button>
-  <button class="option-btn" onclick="checkFood('Matki bhat')">Matki bhat</button>
-  <button class="option-btn" onclick="checkFood('Me')">Me</button>
-
-  <p class="feedback" id="foodFeedback"></p>
+<p class="eyebrow">02 — Important question</p>
+<h2>Time for a food quiz!</h2>
+<p class="description">Which food would you choose, Milady?</p>
+<button class="option-btn" onclick="checkFood('Shev puri')">Shev puri</button>
+<button class="option-btn" onclick="checkFood('Idli')">Idli</button>
+<button class="option-btn" onclick="checkFood('Dosa')">Dosa</button>
+<button class="option-btn" onclick="checkFood('Matki bhat')">Matki bhat</button>
+<button class="option-btn" onclick="checkFood('Me')">Me</button>
+<p class="feedback" id="foodFeedback"></p>
 </section>
 
 <section class="stage" id="personalStage">
-  <p class="eyebrow">03 — How well do you know us?</p>
-  <h2>A few questions, Milady ♡</h2>
-  <p class="small-text" id="personalCount">Question 1 of 4</p>
-  <h2 id="personalQuestion">Who's more dramatic?</h2>
-  <div id="personalOptions"></div>
-  <p class="feedback" id="personalFeedback"></p>
+<p class="eyebrow">03 — Let's have a lil game!</p>
+<h2>A few questions, Milady ♡</h2>
+<p class="small-text" id="personalCount">Question 1 of 4</p>
+<h2 id="personalQuestion">Who's more dramatic?</h2>
+<div id="personalOptions"></div>
+<p class="feedback" id="personalFeedback"></p>
 </section>
 
 <section class="stage" id="notesStage">
-  <p class="eyebrow">04 — Little hidden treasures</p>
-  <h2>Five little secrets 💌</h2>
-  <p class="description">
-    Five hidden love notes are waiting for you.
-    Tap each little heart to open one.
-  </p>
-
-  <div class="hidden-hearts">
-    <button class="hidden-heart" onclick="openNote(1)">♡</button>
-    <button class="hidden-heart" onclick="openNote(2)">♡</button>
-    <button class="hidden-heart" onclick="openNote(3)">♡</button>
-    <button class="hidden-heart" onclick="openNote(4)">♡</button>
-    <button class="hidden-heart" onclick="openNote(5)">♡</button>
-  </div>
-
-  <p class="feedback" id="notesFeedback">
-    Open all five hearts to continue.
-  </p>
-
-  <button class="primary-btn" id="finalButton"
-    onclick="showStage('finalStage')" disabled>
-    One last surprise ♡
-  </button>
+<p class="eyebrow">04 — Little hidden treasures</p>
+<h2>Five little secrets 💌</h2>
+<p class="description">
+I've hidden five little hearts for you.
+Look closely and tap each one you find.
+</p>
+<div class="treasure-map">
+<button class="hidden-heart" onclick="openNote(1,this)">♡</button>
+<button class="hidden-heart" onclick="openNote(2,this)">♡</button>
+<button class="hidden-heart" onclick="openNote(3,this)">♡</button>
+<button class="hidden-heart" onclick="openNote(4,this)">♡</button>
+<button class="hidden-heart" onclick="openNote(5,this)">♡</button>
+</div>
+<p class="feedback" id="notesFeedback">
+0 of 5 little memories discovered ♡
+</p>
+<button class="primary-btn" id="finalButton"
+onclick="showStage('finalStage')" disabled>
+One last surprise ♡
+</button>
 </section>
 
 <section class="stage" id="finalStage">
-  <p class="eyebrow">Your final surprise</p>
-  <h2>IM PROUD OF YOU, MANASVI SAN!</h2>
-
-  <div class="love-note">
-    You won the game!<br><br>
-    And m- uh… here's the falooda ice cream I promised you.
-  </div>
-
-  <img class="final-picture" src="manasvi-photo.jpg"
-    alt="A special picture of you that i love">
-
-  <h2>All along, you were the only icecream!</h2>
-
-  <p class="description">
-    I hope you know how special you are to me, Milady. ♡
-  </p>
-
-  <button class="primary-btn"
-    onclick="window.location.href='page4.html'">
-    Come with me to the next page, Milady!
-  </button>
+<p class="eyebrow">Your final surprise</p>
+<h2>IM PROUD OF YOU, MANASVI SAN!</h2>
+<div class="love-note">
+You won the game!<br><br>
+And m- uh… here's the falooda ice cream I promised you.
+</div>
+<img class="final-picture" src="manasvi-photo.jpg"
+alt="A special picture of you that I love">
+<h2>All along, you were the only ice cream!</h2>
+<p class="description">
+I hope you know how special you are to me, Milady. ♡
+</p>
+<button class="primary-btn"
+onclick="window.location.href='page4.html'">
+Come with me to the next page, Milady!
+</button>
 </section>
 
-<div id="notePopup" style="
-  display:none; position:fixed; inset:0;
-  background:rgba(70,40,50,.85); z-index:10;
-  align-items:center; justify-content:center; padding:20px;">
-
-  <div style="background:#fff8f7; padding:18px;
-    border-radius:18px; width:100%; max-width:420px;">
-
-    <h2>A little memory ♡</h2>
-    <img id="chatImage" class="chat-picture" src=""
-      alt="A little chat memory">
-    <button class="primary-btn" onclick="closeNote()">Close ♡</button>
-  </div>
+<div id="notePopup">
+<div class="popup-card">
+<h2>A little memory ♡</h2>
+<img id="chatImage" class="chat-picture" src=""
+alt="A little chat memory">
+<button class="primary-btn" onclick="closeNote()">Close ♡</button>
 </div>
-</main>
+</div>
 
 <script>
-
-/* PAGE NAVIGATION */
-
 function showStage(id) {
   document.querySelectorAll(".stage").forEach(function(stage) {
     stage.classList.remove("active");
   });
-
   document.getElementById(id).classList.add("active");
+  window.scrollTo(0, 0);
 }
 
-
 /* HEART CATCHING GAME */
-
 var heartsCaught = 0;
 var heartTimer = null;
 var heartGameActive = false;
-
 var heartArea = document.getElementById("gameArea");
 var basket = document.getElementById("basket");
 
 function moveBasket(event) {
   if (!heartGameActive) return;
-
   var rect = heartArea.getBoundingClientRect();
   var x = event.clientX - rect.left;
-
   x = Math.max(35, Math.min(rect.width - 35, x));
   basket.style.left = x + "px";
 }
@@ -328,7 +332,7 @@ function startHeartGame() {
 
   document.getElementById("startHearts").style.display = "none";
   document.getElementById("heartMessage").textContent = "";
-  document.getElementById("heartCounter").textContent = "0 / 10 heart pieces";
+  document.getElementById("heartCounter").textContent = "0 / 9 heart pieces";
   document.getElementById("gameInstructions").textContent =
     "Drag your basket to catch the hearts!";
 
@@ -345,14 +349,12 @@ function startHeartGame() {
 
     var heart = document.createElement("div");
     heart.className = "falling-heart";
-    heart.textContent = "💙";
+    heart.textContent = "♡";
     heart.style.left =
       Math.random() * (heartArea.clientWidth - 30) + "px";
-
     heartArea.appendChild(heart);
 
     var position = 0;
-
     var fall = setInterval(function() {
       if (!heartGameActive || !heart.isConnected) {
         clearInterval(fall);
@@ -363,25 +365,19 @@ function startHeartGame() {
       position += 2.5;
       heart.style.top = position + "px";
 
-      var heartRect = heart.getBoundingClientRect();
-      var basketRect = basket.getBoundingClientRect();
+      var hr = heart.getBoundingClientRect();
+      var br = basket.getBoundingClientRect();
 
-      if (
-        heartRect.bottom >= basketRect.top &&
-        heartRect.left < basketRect.right &&
-        heartRect.right > basketRect.left
-      ) {
+      if (hr.bottom >= br.top &&
+          hr.left < br.right &&
+          hr.right > br.left) {
         heartsCaught++;
-
         document.getElementById("heartCounter").textContent =
-          heartsCaught + " / 10 heart pieces";
-
+          heartsCaught + " / 9 heart pieces";
         heart.remove();
         clearInterval(fall);
 
-        if (heartsCaught >= 9) {
-          finishHeartGame();
-        }
+        if (heartsCaught >= 9) finishHeartGame();
       }
 
       if (position > heartArea.clientHeight) {
@@ -389,14 +385,12 @@ function startHeartGame() {
         clearInterval(fall);
       }
     }, 25);
-
   }, 800);
 }
 
 function finishHeartGame() {
   heartGameActive = false;
   clearInterval(heartTimer);
-
   document.getElementById("heartMessage").textContent =
     "You caught all nine! ♡";
 
@@ -406,35 +400,27 @@ function finishHeartGame() {
   }, 1000);
 }
 
-
 /* FOOD QUIZ */
-
 function checkFood(answer) {
   var feedback = document.getElementById("foodFeedback");
 
   if (answer === "Shev puri") {
     feedback.textContent = "Correct, Milady! ♡";
-
     setTimeout(function() {
       showStage("personalStage");
+      currentQuestion = 0;
       loadPersonalQuestion();
-    }, 1000);
-
+    }, 900);
   } else if (answer === "Me") {
     feedback.textContent =
       "GOODNESS… PLAY THE GAME PROPERLY! I AIN'T YOUR FOOD.";
-
   } else {
     feedback.textContent =
       "Nuh-uh, Milady. W-wait… did you change your preference?!";
   }
 }
-</script>
 
-<script>
-
-/* PERSONAL QUESTIONS */
-
+/* FOUR PERSONAL QUESTIONS */
 var personalQuestions = [
   {
     question: "Who's more dramatic?",
@@ -452,9 +438,9 @@ var personalQuestions = [
     correct: "Manasvi"
   },
   {
-    question: "What's your favourite ice cream?",
-    options: ["Amul Coffee Bar", "Falooda"],
-    correct: "Amul Coffee Bar"
+    question: "Who can take a bigger bite?",
+    options: ["Ray", "Manasvi"],
+    correct: "Ray"
   }
 ];
 
@@ -471,15 +457,9 @@ function loadPersonalQuestion() {
 
   document.getElementById("personalFeedback").textContent = "";
 
-  var options =
-document.getElementById("personalOptions");
+  var options = document.getElementById("personalOptions");
+  options.innerHTML = "";
 
-if (!options) {
-  alert("The answer area is missing!");
-  return;
-}
-
-options.innerHTML = '<button onclick="alert(\'Obi selected!\')">Obi</button><button onclick="alert(\'Chashmish San selected!\')">Chashmish San</button>';
   item.options.forEach(function(option) {
     var button = document.createElement("button");
     button.className = "option-btn";
@@ -494,26 +474,27 @@ options.innerHTML = '<button onclick="alert(\'Obi selected!\')">Obi</button><but
         } else {
           showStage("notesStage");
         }
-
       } else {
         document.getElementById("personalFeedback").textContent =
-          "Milady, you're growing up on me! Come tell me later if your preferences have changed, so I can keep up to dateee!";
+          "Hehe, not quite, Milady! Don't tell me you've forgotten already. Give it another try, my love. ♡";
       }
     };
 
     options.appendChild(button);
   });
 }
+</script>
 
-
+<script>
 /* FIVE HIDDEN CHAT NOTES */
-
 var openedNotes = [];
 
-function openNote(number) {
-  if (!openedNotes.includes(number)) {
-    openedNotes.push(number);
-  }
+function openNote(number, heart) {
+  if (openedNotes.includes(number)) return;
+
+  openedNotes.push(number);
+  heart.classList.add("found");
+  heart.textContent = "💙";
 
   document.getElementById("chatImage").src =
     "chat-" + number + ".jpg";
@@ -524,16 +505,18 @@ function openNote(number) {
     openedNotes.length + " of 5 little memories discovered ♡";
 
   if (openedNotes.length === 5) {
+    document.getElementById("notesFeedback").textContent =
+      "You found all five memories, Milady! ♡";
+
     document.getElementById("finalButton").disabled = false;
-    document.getElementById("finalButton").style.opacity = "1";
   }
 }
 
 function closeNote() {
   document.getElementById("notePopup").style.display = "none";
 }
-
 </script>
 
+</main>
 </body>
 </html>
