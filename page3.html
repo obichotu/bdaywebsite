@@ -479,7 +479,7 @@ if (!options) {
   return;
 }
 
-options.innerHTML = "";
+options.innerHTML = '<button onclick="alert(\'Obi selected!\')">Obi</button><button onclick="alert(\'Chashmish San selected!\')">Chashmish San</button>';
   item.options.forEach(function(option) {
     var button = document.createElement("button");
     button.className = "option-btn";
