@@ -328,7 +328,7 @@ function startHeartGame() {
 
   document.getElementById("startHearts").style.display = "none";
   document.getElementById("heartMessage").textContent = "";
-  document.getElementById("heartCounter").textContent = "0 / 9 heart pieces";
+  document.getElementById("heartCounter").textContent = "0 / 10 heart pieces";
   document.getElementById("gameInstructions").textContent =
     "Drag your basket to catch the hearts!";
 
@@ -345,7 +345,7 @@ function startHeartGame() {
 
     var heart = document.createElement("div");
     heart.className = "falling-heart";
-    heart.textContent = "♥";
+    heart.textContent = "💙";
     heart.style.left =
       Math.random() * (heartArea.clientWidth - 30) + "px";
 
