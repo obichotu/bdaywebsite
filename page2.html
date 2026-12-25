@@ -3,13 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A Little Secret Message ♡</title>
+<title>A Little Letter for Gitanjali ♡</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 
 <style>
+:root {
+  --ivory: #fffaf7;
+  --blush: #f5e6e9;
+  --dusty-pink: #dfb5bf;
+  --rose: #bd8492;
+  --deep-rose: #86515d;
+  --ink: #684850;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -18,15 +27,19 @@
 
 body {
   min-height: 100vh;
+  background:
+    radial-gradient(ellipse at top, #fffdfb 0%, transparent 65%),
+    var(--blush);
+  color: var(--ink);
+  font-family: "DM Sans", sans-serif;
   display: flex;
-  align-items: center;
   justify-content: center;
+  align-items: center;
   padding: 35px 18px;
   overflow-x: hidden;
-  font-family: "DM Sans", sans-serif;
-  background: #fffaf7;
-  color: #86515d;
 }
+
+/* BACKGROUND VIDEO */
 
 #birthdayVideo {
   position: fixed;
@@ -35,72 +48,274 @@ body {
   height: 100%;
   object-fit: cover;
   z-index: -2;
-  background: #fffaf7;
+  background: var(--blush);
 }
 
 .videoOverlay {
   position: fixed;
   inset: 0;
-  background: rgba(255, 250, 247, 0.88);
+  background: rgba(255, 250, 247, 0.82);
   z-index: -1;
+  pointer-events: none;
 }
 
 .page {
   width: 100%;
-  max-width: 700px;
+  max-width: 650px;
   text-align: center;
+  position: relative;
+  z-index: 2;
 }
 
 .eyebrow {
-  margin-bottom: 30px;
-  color: #bd8492;
-  font-size: 14px;
+  font-size: 10px;
   letter-spacing: 4px;
   text-transform: uppercase;
+  color: var(--rose);
+  margin-bottom: 14px;
 }
 
-.unlock-message {
+h1 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(36px, 8vw, 54px);
+  font-weight: 400;
+  color: var(--deep-rose);
+  margin-bottom: 12px;
+}
+
+.intro {
+  font-size: 13px;
+  color: #a47b83;
+  margin-bottom: 48px;
+  font-weight: 300;
+}
+
+/* ENVELOPE */
+
+.envelope-area {
+  position: relative;
+  width: min(310px, 85vw);
+  height: 220px;
+  margin: 0 auto 35px;
+  perspective: 1000px;
+}
+
+.envelope {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 175px;
+  background: var(--dusty-pink);
+  border-radius: 4px;
+  box-shadow: 0 18px 40px rgba(134, 81, 93, 0.13);
+  cursor: pointer;
+}
+
+.envelope-front {
+  position: absolute;
+  inset: 0;
+  background: #e8c5cc;
+  clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
+  border-radius: 4px;
+  z-index: 4;
+}
+
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100px;
+  background: #d9aab5;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top;
+  transition: transform 0.85s ease;
+  z-index: 5;
+}
+
+.seal {
+  position: absolute;
+  z-index: 6;
+  top: 82px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 37px;
+  height: 37px;
+  border-radius: 50%;
+  background: var(--deep-rose);
+  color: #fff8f5;
+  display: grid;
+  place-items: center;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 19px;
+  box-shadow: 0 3px 8px rgba(100, 50, 60, 0.15);
+  transition: opacity 0.4s ease;
+}
+
+.envelope.open .envelope-flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+.envelope.open .seal {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.envelope-hint {
+  font-size: 11px;
+  color: var(--rose);
+  letter-spacing: 1px;
+  margin-top: 12px;
+}
+
+/* LETTER */
+
+.letter {
+  background: var(--ivory);
+  border: 1px solid rgba(189, 132, 146, 0.22);
+  border-radius: 5px;
+  padding: 35px 28px;
+  width: 100%;
+  max-width: 490px;
+  margin: 0 auto;
+  box-shadow: 0 15px 45px rgba(134, 81, 93, 0.08);
+  opacity: 0;
+  transform: translateY(35px) scale(0.97);
+  max-height: 0;
+  overflow: hidden;
+  transition:
+    opacity 0.9s ease,
+    transform 0.9s ease,
+    max-height 1s ease,
+    margin 0.8s ease;
+  pointer-events: none;
+}
+
+.letter.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  max-height: 1800px;
+  margin-top: 20px;
+  pointer-events: auto;
+}
+
+.letter-top {
+  font-family: "Cormorant Garamond", serif;
+  color: var(--deep-rose);
+  font-size: 25px;
+  margin-bottom: 25px;
+}
+
+.letter-lines {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(19px, 4vw, 23px);
+  line-height: 1.8;
+  color: #79545d;
+  font-weight: 400;
+}
+
+.letter-lines p {
+  margin-bottom: 15px;
+}
+
+.letter-lines p:last-child {
+  margin-bottom: 0;
+}
+
+.small-divider {
+  width: 35px;
+  height: 1px;
+  background: var(--dusty-pink);
+  margin: 27px auto;
+}
+
+/* VOICE MESSAGE */
+
+.audio-section {
+  margin-top: 32px;
+}
+
+.audio-label {
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--rose);
+  margin-bottom: 20px;
+}
+
+.audio-seal {
+  border: 1px solid #e3c1c8;
+  background: #fbf0f1;
+  color: var(--deep-rose);
+  padding: 13px 22px;
+  border-radius: 30px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.audio-seal:hover {
+  background: #f2dfe3;
+  transform: translateY(-2px);
+}
+
+.audio-seal:disabled {
+  cursor: default;
+  opacity: 0.8;
+}
+
+/* CASSETTE PLAYER */
+
+.voice-player {
+  display: none;
+  width: 100%;
+  margin: 20px auto 0;
+  padding: 24px 18px;
+  border: 1px solid #dfa9b7;
+  border-radius: 22px;
+  background: linear-gradient(145deg, #f7dfe5, #eac3ce);
+  box-shadow: 0 15px 35px rgba(134, 81, 93, 0.12);
+}
+
+.voice-player.visible {
+  display: block;
+  animation: fadeIn 0.7s ease;
+}
+
+.unlocked-message {
   display: inline-block;
-  margin-bottom: 38px;
-  padding: 18px 35px;
+  margin-bottom: 22px;
+  padding: 12px 20px;
   border: 1px solid #edcbd2;
-  border-radius: 50px;
+  border-radius: 40px;
   background: #fff8f6;
   color: #a87984;
-  font-size: 16px;
-  letter-spacing: 0.5px;
-}
-
-.voice-card {
-  width: 100%;
-  padding: 30px 28px;
-  border: 1px solid #dfa9b7;
-  border-radius: 25px;
-  background: linear-gradient(145deg, #f7dfe5, #eac3ce);
-  box-shadow: 0 18px 40px rgba(134, 81, 93, 0.13);
+  font-size: 13px;
 }
 
 .cassette-window {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 35px;
-  min-height: 125px;
-  margin: 0 auto 25px;
-  border-radius: 17px;
+  gap: 32px;
+  min-height: 115px;
+  margin-bottom: 22px;
+  border-radius: 16px;
   background: rgba(220, 174, 187, 0.35);
 }
 
 .reel {
-  width: 68px;
-  height: 68px;
+  width: 65px;
+  height: 65px;
   border: 7px solid #b77f8e;
   border-radius: 50%;
   background: repeating-conic-gradient(
     #fff8f6 0deg 22deg,
     #b77f8e 22deg 45deg
   );
-  box-shadow: 0 2px 5px rgba(100, 50, 60, 0.12);
 }
 
 .reel.playing {
@@ -112,26 +327,26 @@ body {
 }
 
 .voice-button {
-  min-width: 180px;
-  padding: 15px 28px;
+  min-width: 175px;
+  padding: 14px 25px;
   border: 1px solid #e3bdc6;
   border-radius: 40px;
   background: #fff8f6;
-  color: #86515d;
+  color: var(--deep-rose);
   font-family: "DM Sans", sans-serif;
-  font-size: 17px;
+  font-size: 16px;
   cursor: pointer;
-  transition: transform 0.2s ease, background 0.2s ease;
+  transition: transform 0.2s ease;
 }
 
 .voice-button:active {
   transform: scale(0.97);
 }
 
-.caption {
-  margin-top: 22px;
-  color: #86515d;
-  font-size: 16px;
+.voice-caption {
+  margin-top: 18px;
+  color: var(--deep-rose);
+  font-size: 14px;
   line-height: 1.6;
 }
 
@@ -139,11 +354,57 @@ body {
   display: none;
 }
 
+/* ENDING */
+
+.ending {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: all 0.8s ease;
+  max-height: 0;
+  overflow: hidden;
+}
+
+.ending.visible {
+  opacity: 1;
+  transform: translateY(0);
+  max-height: 300px;
+  margin-top: 30px;
+}
+
+.ending-message {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(23px, 5vw, 29px);
+  color: var(--deep-rose);
+  font-style: italic;
+  line-height: 1.5;
+  margin-bottom: 24px;
+}
+
+.next-button {
+  display: inline-block;
+  text-decoration: none;
+  background: var(--deep-rose);
+  color: white;
+  padding: 14px 25px;
+  border-radius: 30px;
+  font-size: 11px;
+  letter-spacing: 0.8px;
+  transition: all 0.3s ease;
+}
+
+.next-button:hover {
+  background: #70414c;
+  transform: translateY(-2px);
+  box-shadow: 0 7px 18px rgba(134, 81, 93, 0.18);
+}
+
+/* MUSIC PLAYER */
+
 .music-player {
   position: fixed;
+  z-index: 10;
   right: 12px;
   bottom: 13px;
-  z-index: 5;
   display: flex;
   align-items: center;
   gap: 9px;
@@ -153,24 +414,68 @@ body {
   box-shadow: 0 5px 22px rgba(112, 79, 89, 0.2);
 }
 
+.cover-wrap {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid #d6a7b4;
+  flex-shrink: 0;
+}
+
+.cover-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.spinning {
+  animation: spin 7s linear infinite;
+}
+
 .music-player button {
-  padding: 9px 14px;
   border: 0;
   border-radius: 30px;
+  padding: 9px 13px;
   background: #ad7183;
   color: white;
   font-size: 13px;
   cursor: pointer;
 }
 
+.footer {
+  margin-top: 38px;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 16px;
+  color: #b58d95;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @media (max-width: 480px) {
-  .voice-card {
-    padding: 25px 18px;
+  body {
+    padding-top: 45px;
   }
 
-  .unlock-message {
-    padding: 15px 22px;
-    font-size: 14px;
+  .intro {
+    margin-bottom: 38px;
+  }
+
+  .letter {
+    padding: 30px 20px;
+  }
+
+  .voice-player {
+    padding: 20px 14px;
   }
 
   .cassette-window {
@@ -178,15 +483,21 @@ body {
   }
 
   .reel {
-    width: 60px;
-    height: 60px;
+    width: 58px;
+    height: 58px;
   }
-}</style>
-</head>
+}
 
-<body>
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+</style>
+</head><body>
 
-<video id="birthdayVideo" muted playsinline autoplay loop>
+<video id="birthdayVideo" muted playsinline preload="auto">
   <source src="birthdayvideo1.mp4" type="video/mp4">
 </video>
 
@@ -195,83 +506,258 @@ body {
 <audio id="birthdaySong" src="song1.mp3" loop preload="auto"></audio>
 
 <div class="music-player">
-  <button id="musicButton" type="button">▶ Play music</button>
+  <div class="cover-wrap" id="coverWrap">
+    <img src="stillwithyou.cover.jpg" alt="Still With You cover">
+  </div>
+  <button id="musicButton" type="button">▶ Play</button>
 </div>
 
 <main class="page">
 
-  <p class="eyebrow">A little secret message</p>
+  <p class="eyebrow">A little something for you</p>
 
-  <div class="unlock-message">
-    ♡ Your voice message is unlocked
+  <h1>For my Gitanjali ♡</h1>
+
+  <p class="intro">Some things are better said in a letter.</p>
+
+  <div class="envelope-area">
+    <div class="envelope" id="envelope"
+         role="button"
+         tabindex="0"
+         aria-label="Open your letter">
+
+      <div class="envelope-flap"></div>
+      <div class="envelope-front"></div>
+      <div class="seal">G</div>
+
+    </div>
   </div>
 
-  <section class="voice-card">
+  <p class="envelope-hint" id="hint">
+    Tap the envelope to open it
+  </p>
 
-    <div class="cassette-window">
-      <div class="reel" id="reelOne"></div>
-      <div class="reel" id="reelTwo"></div>
+  <section class="letter" id="letter">
+
+    <div class="letter-top">To my milady,</div>
+
+    <div class="letter-lines">
+      <p>If i could write everything i feel in this letter, maybe it will never end at all.</p>
+
+      <p>You make every moment worth it.</p>
+
+      <p>You are the shine i never knew i needed.</p>
     </div>
 
-    <audio id="voiceNote" preload="metadata">
-      <source src="voicenote.m4a" type="audio/mp4">
-      Your browser does not support audio playback.
-    </audio>
+    <div class="small-divider"></div>
 
-    <button class="voice-button" id="voiceButton" type="button">
-      ▶ Play voice
-    </button>
+    <div class="audio-section">
 
-    <p class="caption">i’m sorry for the low volume.</p>
+      <p class="audio-label">A little secret message</p>
+
+      <button class="audio-seal" id="unlockAudio" type="button">
+        ♡ &nbsp; Unlock your voice message
+      </button>
+
+      <div class="voice-player" id="voicePlayer">
+
+        <div class="unlocked-message">
+          ♡ Your voice message is unlocked
+        </div>
+
+        <div class="cassette-window">
+          <div class="reel" id="reelOne"></div>
+          <div class="reel" id="reelTwo"></div>
+        </div>
+
+        <audio id="voiceNote" preload="metadata">
+          <source src="voicenote.m4a" type="audio/mp4">
+          Your browser does not support audio playback.
+        </audio>
+
+        <button class="voice-button" id="voiceButton" type="button">
+          ▶ Play voice
+        </button>
+
+        <p class="voice-caption">
+          i’m sorry for the low volume.
+        </p>
+
+      </div>
+
+    </div>
+
+    <div class="ending" id="ending">
+
+      <div class="small-divider"></div>
+
+      <p class="ending-message">
+        I adore you so much, more than i'd like to mention.
+      </p>
+
+      <a href="page3.html" class="next-button">
+        Come with me to the next page →
+      </a>
+
+    </div>
 
   </section>
 
+  <p class="footer">Made with love, just for you.</p>
+
 </main><script>
+/* ELEMENTS */
+
 const video = document.getElementById("birthdayVideo");
+
 const song = document.getElementById("birthdaySong");
 const musicButton = document.getElementById("musicButton");
+const coverWrap = document.getElementById("coverWrap");
 
+const envelope = document.getElementById("envelope");
+const letter = document.getElementById("letter");
+const hint = document.getElementById("hint");
+
+const unlockAudio = document.getElementById("unlockAudio");
+const voicePlayer = document.getElementById("voicePlayer");
 const voiceNote = document.getElementById("voiceNote");
 const voiceButton = document.getElementById("voiceButton");
 
 const reelOne = document.getElementById("reelOne");
 const reelTwo = document.getElementById("reelTwo");
 
+const ending = document.getElementById("ending");
+
+
 /* BACKGROUND MUSIC */
 
 song.volume = 0.18;
+
+function updateMusic() {
+  if (song.paused) {
+    musicButton.textContent = "▶ Play";
+    coverWrap.classList.remove("spinning");
+  } else {
+    musicButton.textContent = "Ⅱ Pause";
+    coverWrap.classList.add("spinning");
+  }
+}
 
 musicButton.addEventListener("click", async () => {
   if (song.paused) {
     try {
       await song.play();
-      musicButton.textContent = "Ⅱ Pause music";
     } catch (error) {
-      musicButton.textContent = "Tap to play music";
+      musicButton.textContent = "Tap to play";
     }
   } else {
     song.pause();
-    musicButton.textContent = "▶ Play music";
+  }
+
+  updateMusic();
+});
+
+song.addEventListener("play", updateMusic);
+song.addEventListener("pause", updateMusic);
+
+
+/* RESTORE MUSIC POSITION FROM FIRST PAGE */
+
+try {
+  const saved = sessionStorage.getItem("birthdaySongTime");
+
+  if (saved !== null) {
+    song.addEventListener("loadedmetadata", () => {
+      const time = Number(saved);
+
+      if (
+        Number.isFinite(time) &&
+        time >= 0 &&
+        time < song.duration
+      ) {
+        song.currentTime = time;
+      }
+    });
+  }
+
+  window.addEventListener("pagehide", () => {
+    sessionStorage.setItem(
+      "birthdaySongTime",
+      String(song.currentTime)
+    );
+  });
+} catch (error) {
+  // Music position restoration is optional.
+}
+
+
+/* BACKGROUND VIDEO */
+
+video.muted = true;
+
+video.play().catch(() => {
+  // Some mobile browsers require playback permission.
+});
+
+
+/* ENVELOPE AND LETTER */
+
+let isOpen = false;
+
+function openLetter() {
+  if (isOpen) return;
+
+  isOpen = true;
+
+  envelope.classList.add("open");
+
+  hint.textContent = "A letter, written just for you ♡";
+
+  setTimeout(() => {
+    letter.classList.add("visible");
+  }, 500);
+}
+
+envelope.addEventListener("click", openLetter);
+
+envelope.addEventListener("keydown", (event) => {
+  if (event.key === "Enter" || event.key === " ") {
+    event.preventDefault();
+    openLetter();
   }
 });
 
-song.addEventListener("play", () => {
-  musicButton.textContent = "Ⅱ Pause music";
+
+/* UNLOCK VOICE MESSAGE */
+
+let audioUnlocked = false;
+
+unlockAudio.addEventListener("click", () => {
+  if (audioUnlocked) return;
+
+  audioUnlocked = true;
+
+  voicePlayer.classList.add("visible");
+
+  unlockAudio.textContent = "♡ Your voice message is unlocked";
+
+  unlockAudio.disabled = true;
+
+  ending.classList.add("visible");
 });
 
-song.addEventListener("pause", () => {
-  musicButton.textContent = "▶ Play music";
-});
 
-/* VOICE MESSAGE */
+/* VOICE MESSAGE PLAYBACK */
 
 function updateVoiceButton() {
   if (voiceNote.paused) {
     voiceButton.textContent = "▶ Play voice";
+
     reelOne.classList.remove("playing");
     reelTwo.classList.remove("playing");
   } else {
     voiceButton.textContent = "Ⅱ Pause voice";
+
     reelOne.classList.add("playing");
     reelTwo.classList.add("playing");
   }
@@ -295,11 +781,6 @@ voiceNote.addEventListener("play", updateVoiceButton);
 voiceNote.addEventListener("pause", updateVoiceButton);
 voiceNote.addEventListener("ended", updateVoiceButton);
 
-/* BACKGROUND VIDEO */
-
-video.play().catch(() => {
-  // The video can start when the browser allows playback.
-});
 </script>
 
 </body>
