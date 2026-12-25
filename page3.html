@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,354 +6,120 @@
 <title>A Little Adventure for Milady</title>
 
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+body{
+  margin:0;min-height:100vh;
+  background:linear-gradient(145deg,#f8e8eb,#fff8f3);
+  color:#674b53;font-family:Georgia,serif;text-align:center
 }
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  background: linear-gradient(145deg, #f8e8eb, #fff8f3);
-  color: #674b53;
-  font-family: Georgia, serif;
-  text-align: center;
+#birthdayVideo{
+  position:fixed;inset:0;width:100%;height:100%;
+  object-fit:cover;z-index:-2;opacity:.28
 }
-
-#birthdayVideo {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  z-index: 0;
-  pointer-events: none;
+.videoOverlay{
+  position:fixed;inset:0;background:rgba(255,246,246,.65);
+  z-index:-1
 }
-
-.videoOverlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(255, 239, 241, 0.68);
-  z-index: 1;
-  pointer-events: none;
+.page{width:100%;max-width:650px;margin:auto;padding:30px 18px 90px}
+header{margin-bottom:28px}
+.eyebrow{color:#b47b8b;font-size:12px;letter-spacing:3px;text-transform:uppercase}
+h1{font-size:30px;font-weight:normal;margin:12px 0}
+h2{font-size:23px;font-weight:normal}
+p{line-height:1.8;font-size:15px}
+.stage{display:none;animation:appear .6s ease}
+.stage.active{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.card{
+  background:rgba(255,255,255,.86);border:1px solid #efd8de;
+  border-radius:22px;padding:25px 18px;margin:20px 0;
+  box-shadow:0 8px 25px rgba(130,80,95,.07)
 }
-
-.page {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  max-width: 650px;
-  margin: auto;
-  padding: 30px 18px 75px;
+.primary-btn,.option-btn{
+  border:none;border-radius:30px;padding:13px 22px;margin:8px 4px;
+  font-family:Georgia,serif;font-size:14px;cursor:pointer
 }
-
-header {
-  margin-bottom: 28px;
+.primary-btn{background:#b8798c;color:white}
+.option-btn{background:#f5e5e9;color:#714d59;border:1px solid #e8cbd3;min-width:125px}
+.primary-btn:active,.option-btn:active{transform:scale(.97)}
+button:disabled{opacity:.5;cursor:default}
+.feedback{color:#a45f75;min-height:30px;margin-top:15px}
+#gameArea{
+  height:300px;background:#fff7f5;border:1px solid #efd8de;
+  border-radius:20px;position:relative;overflow:hidden;margin:20px 0
 }
-
-.eyebrow {
-  color: #b47b8b;
-  font-size: 12px;
-  letter-spacing: 3px;
-  text-transform: uppercase;
+.falling-heart{position:absolute;font-size:30px;cursor:pointer;user-select:none}
+#basket{font-size:35px;position:absolute;bottom:8px;left:50%;transform:translateX(-50%)}
+.treasure-map{
+  position:relative;height:330px;margin:20px 0;border:1px dashed #d8aab7;
+  border-radius:22px;background:#fff8f5
 }
-
-h1 {
-  font-size: 30px;
-  font-weight: normal;
-  margin: 12px 0;
+.hidden-heart{
+  position:absolute;border:none;background:transparent;color:#e9cbd3;
+  font-size:30px;cursor:pointer;padding:8px
 }
-
-h2 {
-  font-size: 23px;
-  font-weight: normal;
+.hidden-heart.found{color:#b66c83;transform:scale(1.2)}
+.hidden-heart:nth-child(1){top:12%;left:13%}
+.hidden-heart:nth-child(2){top:22%;right:15%}
+.hidden-heart:nth-child(3){top:48%;left:43%}
+.hidden-heart:nth-child(4){bottom:15%;left:17%}
+.hidden-heart:nth-child(5){bottom:18%;right:15%}
+.hidden-heart:nth-child(6){top:5%;left:48%}
+#notePopup{
+  display:none;position:fixed;inset:0;z-index:10;
+  background:rgba(50,30,38,.72);align-items:center;
+  justify-content:center;padding:20px
 }
-
-p {
-  line-height: 1.8;
-  font-size: 15px;
+#notePopup.show{display:flex}
+.popup-card{
+  background:#fff8f5;border-radius:20px;padding:18px;
+  max-width:440px;width:100%
 }
-
-.stage {
-  display: none;
-  animation: appear .6s ease;
+#chatImage{width:100%;max-height:65vh;object-fit:contain;border-radius:12px}
+.final-photo{
+  width:100%;max-width:320px;border-radius:20px;
+  margin:15px auto;display:block
 }
-
-.stage.active {
-  display: block;
+.reuniclus{
+  width:100px;height:100px;object-fit:contain;
+  display:block;margin:10px auto 0;
+  animation:floaty 3s ease-in-out infinite
 }
-
-@keyframes appear {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.music-player{
+  position:fixed;right:14px;bottom:14px;z-index:20;
+  display:flex;align-items:center;gap:9px;
+  padding:8px 12px 8px 8px;border-radius:40px;
+  background:rgba(255,248,246,.95);
+  border:1px solid #e8cbd3;
+  box-shadow:0 4px 18px rgba(100,60,70,.15)
 }
-
-.card {
-  background: rgba(255,255,255,.82);
-  border: 1px solid #efd8de;
-  border-radius: 22px;
-  padding: 25px 18px;
-  margin: 20px 0;
-  box-shadow: 0 8px 25px rgba(130,80,95,.07);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+.music-player img{
+  width:42px;height:42px;border-radius:50%;object-fit:cover
 }
-
-.primary-btn,
-.option-btn {
-  border: none;
-  border-radius: 30px;
-  padding: 13px 22px;
-  margin: 8px 4px;
-  font-family: Georgia, serif;
-  font-size: 14px;
-  cursor: pointer;
+.music-player img.playing{animation:spin 8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.music-player button{
+  border:0;border-radius:25px;background:#b8798c;color:white;
+  padding:10px 14px;font-family:Georgia,serif;font-size:13px
 }
-
-.primary-btn {
-  background: #b8798c;
-  color: white;
-}
-
-.option-btn {
-  background: #f5e5e9;
-  color: #714d59;
-  border: 1px solid #e8cbd3;
-  min-width: 125px;
-}
-
-.primary-btn:active,
-.option-btn:active {
-  transform: scale(.97);
-}
-
-.feedback {
-  color: #a45f75;
-  min-height: 30px;
-  margin-top: 15px;
-}
-
-#gameArea {
-  height: 300px;
-  background: #fff7f5;
-  border: 1px solid #efd8de;
-  border-radius: 20px;
-  position: relative;
-  overflow: hidden;
-  margin: 20px 0;
-  touch-action: none;
-}
-
-.falling-heart {
-  position: absolute;
-  font-size: 30px;
-  cursor: pointer;
-  user-select: none;
-}
-
-#basket {
-  font-size: 35px;
-  position: absolute;
-  bottom: 8px;
-  left: 50%;
-  transform: translateX(-50%);
-}
-
-.treasure-map {
-  position: relative;
-  height: 330px;
-  margin: 20px 0;
-  border: 1px dashed #d8aab7;
-  border-radius: 22px;
-  background: #fff8f5;
-}
-
-.hidden-heart {
-  position: absolute;
-  border: none;
-  background: transparent;
-  color: #e9cbd3;
-  font-size: 30px;
-  cursor: pointer;
-  padding: 8px;
-}
-
-.hidden-heart.found {
-  color: #b66c83;
-  transform: scale(1.2);
-}
-
-.hidden-heart:nth-child(1) {
-  top: 12%;
-  left: 13%;
-}
-
-.hidden-heart:nth-child(2) {
-  top: 22%;
-  right: 15%;
-}
-
-.hidden-heart:nth-child(3) {
-  top: 48%;
-  left: 43%;
-}
-
-.hidden-heart:nth-child(4) {
-  bottom: 15%;
-  left: 17%;
-}
-
-.hidden-heart:nth-child(5) {
-  bottom: 18%;
-  right: 15%;
-}
-
-.hidden-heart:nth-child(6) {
-  top: 5%;
-  left: 48%;
-}
-
-#notePopup {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 20;
-  background: rgba(50,30,38,.72);
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-}
-
-#notePopup.show {
-  display: flex;
-}
-
-.popup-card {
-  background: #fff8f5;
-  border-radius: 20px;
-  padding: 18px;
-  max-width: 440px;
-  width: 100%;
-}
-
-#chatImage {
-  width: 100%;
-  max-height: 65vh;
-  object-fit: contain;
-  border-radius: 12px;
-}
-
-.final-photo {
-  width: 100%;
-  max-width: 320px;
-  border-radius: 20px;
-  margin: 15px auto;
-  display: block;
-}
-
-/* REUNICLUS */
-.reuniclus {
-  display: block;
-  width: 95px;
-  height: auto;
-  margin: 15px auto;
-  animation: reuniclusFloat 3s ease-in-out infinite;
-}
-
-@keyframes reuniclusFloat {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-9px);
-  }
-}
-
-/* MUSIC PLAYER */
-.music-player {
-  position: fixed;
-  z-index: 30;
-  right: 12px;
-  bottom: 13px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 12px 8px 8px;
-  border-radius: 40px;
-  background: rgba(255,248,246,.97);
-  box-shadow: 0 5px 22px rgba(80,40,50,.20);
-  border: 1px solid white;
-}
-
-.cover-wrap {
-  width: 43px;
-  height: 43px;
-  border-radius: 50%;
-  overflow: hidden;
-  border: 2px solid #d6a7b4;
-  flex-shrink: 0;
-}
-
-.cover-wrap img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.spinning {
-  animation: spin 7s linear infinite;
-}
-
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.music-player button {
-  border: none;
-  border-radius: 25px;
-  padding: 9px 13px;
-  background: #ad7183;
-  color: white;
-  font-size: 13px;
-  cursor: pointer;
-}
-
-@media(max-width: 400px) {
-  h1 {
-    font-size: 25px;
-  }
-  .card {
-    padding: 20px 13px;
-  }
-  .reuniclus {
-    width: 78px;
-  }
+@media(max-width:400px){
+  h1{font-size:25px}
+  .card{padding:20px 13px}
+  .reuniclus{width:85px;height:85px}
 }
 </style>
-</head>
+</head><body>
 
-<body>
-
-<video id="birthdayVideo" autoplay muted loop playsinline preload="auto">
+<video id="birthdayVideo" autoplay muted loop playsinline>
   <source src="birthdayvideo1.mp4" type="video/mp4">
 </video>
-
 <div class="videoOverlay"></div>
 
 <audio id="birthdaySong" src="song1.mp3" loop preload="auto"></audio>
 
 <div class="music-player">
-  <div class="cover-wrap" id="coverWrap">
-    <img src="stillwithyou.cover.jpg" alt="Still With You cover">
-  </div>
-  <button id="musicButton" type="button">▶ Play</button>
+  <img id="musicCover" src="stillwithyou.cover.jpg" alt="Still With You cover">
+  <button id="musicButton" onclick="toggleMusic()">Play ♡</button>
 </div>
 
 <main class="page">
@@ -372,14 +137,10 @@ p {
     <h2>Catch the pieces of my heart ♡</h2>
     <p>Catch ten little pieces of a heart for me, Milady!</p>
     <p id="heartCount">0 / 9 caught</p>
-
     <div id="gameArea">
       <div id="basket">♡</div>
     </div>
-
-    <button class="primary-btn" id="startHearts" onclick="startHeartGame()">
-      Start catching ♡
-    </button>
+    <button class="primary-btn" id="startHearts" onclick="startHeartGame()">Start catching ♡</button>
     <p id="heartFeedback" class="feedback"></p>
   </div>
 </section>
@@ -389,9 +150,7 @@ p {
   <div class="card">
     <div class="eyebrow">A little secret</div>
     <h2>Milady, your task was to catch ten pieces of a heart, but you caught only nine. That's because you already had one piece of mine with you. And that makes ten.</h2>
-    <button class="primary-btn" onclick="showStage('foodStage')">
-      Continue, Milady ♡
-    </button>
+    <button class="primary-btn" onclick="showStage('foodStage')">Continue, Milady ♡</button>
   </div>
 </section>
 
@@ -409,10 +168,7 @@ p {
       <button class="option-btn" onclick="answerFood('Me')">Me</button>
     </div>
     <p id="foodFeedback" class="feedback"></p>
-    <button id="foodContinue" class="primary-btn" style="display:none"
-      onclick="showStage('personalStage')">
-      Continue ♡
-    </button>
+    <button id="foodContinue" class="primary-btn" style="display:none" onclick="showStage('personalStage')">Continue ♡</button>
   </div>
 </section>
 
@@ -432,7 +188,6 @@ p {
     <div class="eyebrow">04 — Hidden little memories</div>
     <h2>Find all six little hearts ♡</h2>
     <p>Some memories are hidden. Tap each heart to uncover one.</p>
-
     <div class="treasure-map">
       <button class="hidden-heart" onclick="openNote(1,this)">♡</button>
       <button class="hidden-heart" onclick="openNote(2,this)">♡</button>
@@ -441,13 +196,8 @@ p {
       <button class="hidden-heart" onclick="openNote(5,this)">♡</button>
       <button class="hidden-heart" onclick="openNote(6,this)">♡</button>
     </div>
-
     <p id="notesFeedback" class="feedback">0 / 6 memories found</p>
-
-    <button id="finalButton" class="primary-btn"
-      disabled onclick="showStage('finalStage')">
-      Unlock your surprise ♡
-    </button>
+    <button id="finalButton" class="primary-btn" disabled onclick="showStage('finalStage')">Unlock your surprise ♡</button>
   </div>
 </section>
 
@@ -458,15 +208,9 @@ p {
     <h2>IM PROUD OF YOU, MANASVI SAN!</h2>
     <p>You won the game!</p>
     <p>And m- uh… here's the falooda ice cream I promised you.</p>
-    <img class="final-photo" src="manasvi-photo.jpg"
-      alt="A special picture of you">
-
+    <img class="final-photo" src="manasvi-photo.jpg" alt="A special picture of you">
     <h2>All along, you were the only ice cream!</h2>
-
-    <button class="primary-btn"
-      onclick="window.location.href='page4.html'">
-      Come with me to the next page, Milady!
-    </button>
+    <button class="primary-btn" onclick="window.location.href='page4.html'">Come with me to the next page, Milady!</button>
   </div>
 </section>
 
@@ -476,79 +220,69 @@ p {
     <h2>A little memory ♡</h2>
     <img id="chatImage" src="" alt="Our chat memory">
     <br>
-    <button class="primary-btn" onclick="closeNote()">
-      Keep this memory ♡
-    </button>
+    <button class="primary-btn" onclick="closeNote()">Keep this memory ♡</button>
   </div>
-</div>
-
-<script>
-/* MUSIC PLAYER */
+</div><script>
+// MUSIC PLAYER
 const song = document.getElementById("birthdaySong");
 const musicButton = document.getElementById("musicButton");
-const coverWrap = document.getElementById("coverWrap");
+const musicCover = document.getElementById("musicCover");
 
 song.volume = 0.18;
 
+const savedTime = sessionStorage.getItem("birthdaySongTime");
+if (savedTime) {
+  song.addEventListener("loadedmetadata", function restoreSong() {
+    song.currentTime = Number(savedTime);
+    song.removeEventListener("loadedmetadata", restoreSong);
+  });
+}
+
 function updateMusicButton() {
   if (song.paused) {
-    musicButton.textContent = "▶ Play";
-    coverWrap.classList.remove("spinning");
+    musicButton.textContent = "Play ♡";
+    musicCover.classList.remove("playing");
   } else {
-    musicButton.textContent = "Ⅱ Pause";
-    coverWrap.classList.add("spinning");
+    musicButton.textContent = "Pause ♡";
+    musicCover.classList.add("playing");
   }
 }
 
-musicButton.addEventListener("click", async () => {
+function toggleMusic() {
   if (song.paused) {
-    try {
-      await song.play();
-    } catch (error) {
-      musicButton.textContent = "Tap to play";
-    }
+    song.play().then(updateMusicButton).catch(() => {
+      musicButton.textContent = "Tap to play ♡";
+    });
   } else {
     song.pause();
+    updateMusicButton();
   }
-  updateMusicButton();
-});
+}
 
 song.addEventListener("play", updateMusicButton);
 song.addEventListener("pause", updateMusicButton);
-
-try {
-  const savedTime = sessionStorage.getItem("birthdaySongTime");
-
-  if (savedTime !== null) {
-    song.addEventListener("loadedmetadata", () => {
-      const time = Number(savedTime);
-      if (Number.isFinite(time) && time >= 0 && time < song.duration) {
-        song.currentTime = time;
-      }
-    });
+setInterval(() => {
+  if (!song.paused) {
+    sessionStorage.setItem("birthdaySongTime", song.currentTime);
   }
-
-  window.addEventListener("pagehide", () => {
-    sessionStorage.setItem("birthdaySongTime", String(song.currentTime));
-  });
-} catch (error) {}
+}, 1000);
 
 song.play().then(updateMusicButton).catch(() => {
-  updateMusicButton();
+  musicButton.textContent = "Play ♡";
 });
 
 
-/* CHANGE BETWEEN GAME SCREENS */
+// CHANGE BETWEEN GAME SCREENS
 function showStage(stageId) {
   document.querySelectorAll(".stage").forEach(stage => {
     stage.classList.remove("active");
   });
   document.getElementById(stageId).classList.add("active");
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  window.scrollTo({top:0,behavior:"smooth"});
 }
 
 
-/* MOVING BUCKET HEART GAME */
+// MOVING BUCKET HEART GAME
 let caughtHearts = 0;
 let heartSpawner = null;
 let basketPosition = 50;
@@ -560,33 +294,24 @@ gameArea.style.touchAction = "none";
 
 function moveBasket(event) {
   const bounds = gameArea.getBoundingClientRect();
-  let position =
-    ((event.clientX - bounds.left) / bounds.width) * 100;
-
-  basketPosition = Math.max(8, Math.min(92, position));
+  let position = ((event.clientX - bounds.left) / bounds.width) * 100;
+  basketPosition = Math.max(8,Math.min(92,position));
   basket.style.left = basketPosition + "%";
 }
 
-gameArea.addEventListener("pointerdown", function(event) {
-  moveBasket(event);
-});
-
-gameArea.addEventListener("pointermove", function(event) {
-  if (event.buttons || event.pointerType === "touch") {
-    moveBasket(event);
-  }
+gameArea.addEventListener("pointerdown",moveBasket);
+gameArea.addEventListener("pointermove",function(event) {
+  if(event.buttons || event.pointerType === "touch") moveBasket(event);
 });
 
 function startHeartGame() {
-  if (heartSpawner) return;
-
+  if(heartSpawner) return;
   document.getElementById("startHearts").style.display = "none";
-
   document.getElementById("heartFeedback").textContent =
     "Move your basket and catch the falling hearts, Milady!";
 
   heartSpawner = setInterval(() => {
-    if (caughtHearts >= 9) return;
+    if(caughtHearts >= 9) return;
 
     const heart = document.createElement("div");
     heart.className = "falling-heart";
@@ -605,49 +330,43 @@ function startHeartGame() {
 
       const difference = Math.abs(horizontal - basketPosition);
 
-      if (vertical >= 225 && vertical <= 270 && difference < 13) {
+      if(vertical >= 225 && vertical <= 270 && difference < 13) {
         clearInterval(fall);
         heart.remove();
-
         caughtHearts++;
 
         document.getElementById("heartCount").textContent =
           caughtHearts + " / 9 caught";
 
-        if (caughtHearts >= 9) {
+        if(caughtHearts >= 9) {
           clearInterval(heartSpawner);
           heartSpawner = null;
-
           document.getElementById("heartFeedback").textContent =
             "You caught them all! ♡";
-
-          setTimeout(() => {
-            showStage("heartMessageStage");
-          }, 1200);
+          setTimeout(() => showStage("heartMessageStage"),1200);
         }
         return;
       }
 
-      if (vertical > 295) {
+      if(vertical > 295) {
         clearInterval(fall);
         heart.remove();
       }
-    }, 45);
-  }, 900);
+    },45);
+  },900);
 }
 
 
-/* FOOD QUIZ */
+// FOOD QUIZ
 function answerFood(answer) {
   const feedback = document.getElementById("foodFeedback");
   const next = document.getElementById("foodContinue");
-
   next.style.display = "none";
 
-  if (answer === "Shev puri") {
+  if(answer === "Shev puri") {
     feedback.textContent = "Of course you know your favourite! ♡";
     next.style.display = "inline-block";
-  } else if (answer === "Me") {
+  } else if(answer === "Me") {
     feedback.textContent =
       "GOODNESS… PLAY THE GAME PROPERLY! I AIN'T YOUR FOOD.";
   } else {
@@ -657,27 +376,27 @@ function answerFood(answer) {
 }
 
 
-/* RELATIONSHIP QUIZ */
+// RELATIONSHIP QUIZ
 const personalQuestions = [
   {
-    question: "Who's more dramatic?",
-    options: ["Obi", "Chashmish San"],
-    answer: "Obi"
+    question:"Who's more dramatic?",
+    options:["Obi","Chashmish San"],
+    answer:"Obi"
   },
   {
-    question: "Who's more clingy?",
-    options: ["Ray", "Manasvi"],
-    answer: "Ray"
+    question:"Who's more clingy?",
+    options:["Ray","Manasvi"],
+    answer:"Ray"
   },
   {
-    question: "Who's more flirty?",
-    options: ["Manasvi", "Ray"],
-    answer: "Manasvi"
+    question:"Who's more flirty?",
+    options:["Manasvi","Ray"],
+    answer:"Manasvi"
   },
   {
-    question: "Who can take a bigger bite?",
-    options: ["Ray", "Manasvi"],
-    answer: "Ray"
+    question:"Who can take a bigger bite?",
+    options:["Ray","Manasvi"],
+    answer:"Ray"
   }
 ];
 
@@ -688,7 +407,6 @@ function loadPersonalQuestion() {
 
   document.getElementById("personalQuestion").textContent =
     question.question;
-
   document.getElementById("personalFeedback").textContent = "";
 
   const options = document.getElementById("personalOptions");
@@ -707,7 +425,7 @@ function answerPersonal(answer) {
   const question = personalQuestions[personalIndex];
   const feedback = document.getElementById("personalFeedback");
 
-  if (answer !== question.answer) {
+  if(answer !== question.answer) {
     feedback.textContent =
       "Hehe, not quite, Milady! Don't tell me you've forgotten already. Give it another try, my love. ♡";
     return;
@@ -721,30 +439,26 @@ function answerPersonal(answer) {
 
   setTimeout(() => {
     personalIndex++;
-
-    if (personalIndex < personalQuestions.length) {
+    if(personalIndex < personalQuestions.length) {
       loadPersonalQuestion();
     } else {
       showStage("notesStage");
     }
-  }, 1000);
+  },1000);
 }
 
 loadPersonalQuestion();
 
 
-/* SIX HIDDEN CHAT MEMORIES */
+// SIX HIDDEN CHAT MEMORIES
 let foundNotes = 0;
 const openedNotes = [];
 
-function openNote(number, heartButton) {
-  if (openedNotes.includes(number)) {
-    return;
-  }
+function openNote(number,heartButton) {
+  if(openedNotes.includes(number)) return;
 
   openedNotes.push(number);
   foundNotes++;
-
   heartButton.classList.add("found");
   heartButton.textContent = "♥";
   heartButton.disabled = true;
@@ -754,14 +468,13 @@ function openNote(number, heartButton) {
 
   const image = document.getElementById("chatImage");
   image.src = "chat-" + number + ".png.png";
-
   image.onerror = function() {
     image.alt = "Could not load this memory. Please check the image filename.";
   };
 
   document.getElementById("notePopup").classList.add("show");
 
-  if (foundNotes === 6) {
+  if(foundNotes === 6) {
     document.getElementById("finalButton").disabled = false;
     document.getElementById("finalButton").textContent =
       "All memories found! Unlock your surprise ♡";
