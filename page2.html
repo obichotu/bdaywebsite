@@ -86,8 +86,22 @@ h1 {
 .intro {
   font-size: 13px;
   color: #a47b83;
-  margin-bottom: 48px;
+  margin-bottom: 28px;
   font-weight: 300;
+}
+
+/* DUOSION GIF */
+
+.duosion {
+  display: block;
+  width: 105px;
+  height: auto;
+  margin: 0 auto 28px;
+  animation: bob 3s ease-in-out infinite;
+}
+
+@keyframes bob {
+  50% { transform: translateY(-8px); }
 }
 
 /* ENVELOPE */
@@ -238,10 +252,10 @@ h1 {
 
 .audio-label {
   font-size: 10px;
-  letter-spacing: 3px;
+  letter-spacing: 2.5px;
   text-transform: uppercase;
   color: var(--rose);
-  margin-bottom: 20px;
+  margin-bottom: 15px;
 }
 
 .audio-seal {
@@ -251,7 +265,7 @@ h1 {
   padding: 13px 22px;
   border-radius: 30px;
   font-family: "DM Sans", sans-serif;
-  font-size: 13px;
+  font-size: 12px;
   letter-spacing: 0.5px;
   cursor: pointer;
   transition: all 0.3s ease;
@@ -264,10 +278,8 @@ h1 {
 
 .audio-seal:disabled {
   cursor: default;
-  opacity: 0.8;
+  opacity: 0.75;
 }
-
-/* CASSETTE PLAYER */
 
 .voice-player {
   display: none;
@@ -322,10 +334,6 @@ h1 {
   animation: spin 2.5s linear infinite;
 }
 
-@keyframes spin {
-  to { transform: rotate(360deg); }
-}
-
 .voice-button {
   min-width: 175px;
   padding: 14px 25px;
@@ -336,11 +344,6 @@ h1 {
   font-family: "DM Sans", sans-serif;
   font-size: 16px;
   cursor: pointer;
-  transition: transform 0.2s ease;
-}
-
-.voice-button:active {
-  transform: scale(0.97);
 }
 
 .voice-caption {
@@ -450,42 +453,23 @@ h1 {
   color: #b58d95;
 }
 
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
 @keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @media (max-width: 480px) {
-  body {
-    padding-top: 45px;
-  }
-
-  .intro {
-    margin-bottom: 38px;
-  }
-
-  .letter {
-    padding: 30px 20px;
-  }
-
-  .voice-player {
-    padding: 20px 14px;
-  }
-
-  .cassette-window {
-    gap: 25px;
-  }
-
-  .reel {
-    width: 58px;
-    height: 58px;
-  }
+  body { padding-top: 45px; }
+  .intro { margin-bottom: 25px; }
+  .letter { padding: 30px 20px; }
+  .voice-player { padding: 20px 14px; }
+  .cassette-window { gap: 25px; }
+  .reel { width: 58px; height: 58px; }
+  .duosion { width: 85px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -520,16 +504,25 @@ h1 {
 
   <p class="intro">Some things are better said in a letter.</p>
 
-  <div class="envelope-area">
-    <div class="envelope" id="envelope"
-         role="button"
-         tabindex="0"
-         aria-label="Open your letter">
+  <!-- DUOSION GIF -->
+  <img
+    class="duosion"
+    src="duosion.gif"
+    alt="Duosion"
+  >
 
+  <!-- ENVELOPE -->
+  <div class="envelope-area">
+    <div
+      class="envelope"
+      id="envelope"
+      role="button"
+      tabindex="0"
+      aria-label="Open your letter"
+    >
       <div class="envelope-flap"></div>
       <div class="envelope-front"></div>
       <div class="seal">G</div>
-
     </div>
   </div>
 
@@ -537,6 +530,7 @@ h1 {
     Tap the envelope to open it
   </p>
 
+  <!-- LETTER -->
   <section class="letter" id="letter">
 
     <div class="letter-top">To my milady,</div>
@@ -551,6 +545,7 @@ h1 {
 
     <div class="small-divider"></div>
 
+    <!-- VOICE MESSAGE -->
     <div class="audio-section">
 
       <p class="audio-label">A little secret message</p>
@@ -584,9 +579,9 @@ h1 {
         </p>
 
       </div>
-
     </div>
 
+    <!-- ENDING -->
     <div class="ending" id="ending">
 
       <div class="small-divider"></div>
@@ -629,7 +624,7 @@ const reelTwo = document.getElementById("reelTwo");
 const ending = document.getElementById("ending");
 
 
-/* BACKGROUND MUSIC */
+/* MUSIC PLAYER */
 
 song.volume = 0.18;
 
