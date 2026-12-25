@@ -20,11 +20,31 @@ body {
   text-align: center;
 }
 
+#birthdayVideo {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.videoOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 239, 241, 0.68);
+  z-index: 1;
+  pointer-events: none;
+}
+
 .page {
+  position: relative;
+  z-index: 2;
   width: 100%;
   max-width: 650px;
   margin: auto;
-  padding: 30px 18px 55px;
+  padding: 30px 18px 75px;
 }
 
 header {
@@ -75,12 +95,14 @@ p {
 }
 
 .card {
-  background: rgba(255,255,255,.72);
+  background: rgba(255,255,255,.82);
   border: 1px solid #efd8de;
   border-radius: 22px;
   padding: 25px 18px;
   margin: 20px 0;
   box-shadow: 0 8px 25px rgba(130,80,95,.07);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 
 .primary-btn,
@@ -125,6 +147,7 @@ p {
   position: relative;
   overflow: hidden;
   margin: 20px 0;
+  touch-action: none;
 }
 
 .falling-heart {
@@ -170,22 +193,27 @@ p {
   top: 12%;
   left: 13%;
 }
+
 .hidden-heart:nth-child(2) {
   top: 22%;
   right: 15%;
 }
+
 .hidden-heart:nth-child(3) {
   top: 48%;
   left: 43%;
 }
+
 .hidden-heart:nth-child(4) {
   bottom: 15%;
   left: 17%;
 }
+
 .hidden-heart:nth-child(5) {
   bottom: 18%;
   right: 15%;
 }
+
 .hidden-heart:nth-child(6) {
   top: 5%;
   left: 48%;
@@ -195,7 +223,7 @@ p {
   display: none;
   position: fixed;
   inset: 0;
-  z-index: 10;
+  z-index: 20;
   background: rgba(50,30,38,.72);
   align-items: center;
   justify-content: center;
@@ -229,6 +257,75 @@ p {
   display: block;
 }
 
+/* REUNICLUS */
+.reuniclus {
+  display: block;
+  width: 95px;
+  height: auto;
+  margin: 15px auto;
+  animation: reuniclusFloat 3s ease-in-out infinite;
+}
+
+@keyframes reuniclusFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+/* MUSIC PLAYER */
+.music-player {
+  position: fixed;
+  z-index: 30;
+  right: 12px;
+  bottom: 13px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px 8px 8px;
+  border-radius: 40px;
+  background: rgba(255,248,246,.97);
+  box-shadow: 0 5px 22px rgba(80,40,50,.20);
+  border: 1px solid white;
+}
+
+.cover-wrap {
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid #d6a7b4;
+  flex-shrink: 0;
+}
+
+.cover-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.spinning {
+  animation: spin 7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.music-player button {
+  border: none;
+  border-radius: 25px;
+  padding: 9px 13px;
+  background: #ad7183;
+  color: white;
+  font-size: 13px;
+  cursor: pointer;
+}
+
 @media(max-width: 400px) {
   h1 {
     font-size: 25px;
@@ -236,16 +333,36 @@ p {
   .card {
     padding: 20px 13px;
   }
+  .reuniclus {
+    width: 78px;
+  }
 }
 </style>
 </head>
 
 <body>
+
+<video id="birthdayVideo" autoplay muted loop playsinline preload="auto">
+  <source src="birthdayvideo1.mp4" type="video/mp4">
+</video>
+
+<div class="videoOverlay"></div>
+
+<audio id="birthdaySong" src="song1.mp3" loop preload="auto"></audio>
+
+<div class="music-player">
+  <div class="cover-wrap" id="coverWrap">
+    <img src="stillwithyou.cover.jpg" alt="Still With You cover">
+  </div>
+  <button id="musicButton" type="button">▶ Play</button>
+</div>
+
 <main class="page">
 
 <header>
   <div class="eyebrow">A little something for you</div>
   <h1>Our Little Adventure ♡</h1>
+  <img class="reuniclus" src="reuniclus.gif" alt="Reuniclus">
 </header>
 
 <!-- STAGE 1: CATCH HEARTS -->
@@ -284,7 +401,6 @@ p {
     <div class="eyebrow">02 — A very important question</div>
     <h2>What's your favourite food?</h2>
     <p>Choose wisely, Milady!</p>
-
     <div>
       <button class="option-btn" onclick="answerFood('Shev puri')">Shev puri</button>
       <button class="option-btn" onclick="answerFood('Idli')">Idli</button>
@@ -292,7 +408,6 @@ p {
       <button class="option-btn" onclick="answerFood('Matki bhat')">Matki bhat</button>
       <button class="option-btn" onclick="answerFood('Me')">Me</button>
     </div>
-
     <p id="foodFeedback" class="feedback"></p>
     <button id="foodContinue" class="primary-btn" style="display:none"
       onclick="showStage('personalStage')">
@@ -343,7 +458,6 @@ p {
     <h2>IM PROUD OF YOU, MANASVI SAN!</h2>
     <p>You won the game!</p>
     <p>And m- uh… here's the falooda ice cream I promised you.</p>
-
     <img class="final-photo" src="manasvi-photo.jpg"
       alt="A special picture of you">
 
@@ -368,14 +482,67 @@ p {
   </div>
 </div>
 
-
 <script>
+/* MUSIC PLAYER */
+const song = document.getElementById("birthdaySong");
+const musicButton = document.getElementById("musicButton");
+const coverWrap = document.getElementById("coverWrap");
+
+song.volume = 0.18;
+
+function updateMusicButton() {
+  if (song.paused) {
+    musicButton.textContent = "▶ Play";
+    coverWrap.classList.remove("spinning");
+  } else {
+    musicButton.textContent = "Ⅱ Pause";
+    coverWrap.classList.add("spinning");
+  }
+}
+
+musicButton.addEventListener("click", async () => {
+  if (song.paused) {
+    try {
+      await song.play();
+    } catch (error) {
+      musicButton.textContent = "Tap to play";
+    }
+  } else {
+    song.pause();
+  }
+  updateMusicButton();
+});
+
+song.addEventListener("play", updateMusicButton);
+song.addEventListener("pause", updateMusicButton);
+
+try {
+  const savedTime = sessionStorage.getItem("birthdaySongTime");
+
+  if (savedTime !== null) {
+    song.addEventListener("loadedmetadata", () => {
+      const time = Number(savedTime);
+      if (Number.isFinite(time) && time >= 0 && time < song.duration) {
+        song.currentTime = time;
+      }
+    });
+  }
+
+  window.addEventListener("pagehide", () => {
+    sessionStorage.setItem("birthdaySongTime", String(song.currentTime));
+  });
+} catch (error) {}
+
+song.play().then(updateMusicButton).catch(() => {
+  updateMusicButton();
+});
+
+
 /* CHANGE BETWEEN GAME SCREENS */
 function showStage(stageId) {
   document.querySelectorAll(".stage").forEach(stage => {
     stage.classList.remove("active");
   });
-
   document.getElementById(stageId).classList.add("active");
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
@@ -393,7 +560,6 @@ gameArea.style.touchAction = "none";
 
 function moveBasket(event) {
   const bounds = gameArea.getBoundingClientRect();
-
   let position =
     ((event.clientX - bounds.left) / bounds.width) * 100;
 
@@ -410,7 +576,6 @@ gameArea.addEventListener("pointermove", function(event) {
     moveBasket(event);
   }
 });
-
 
 function startHeartGame() {
   if (heartSpawner) return;
@@ -430,7 +595,6 @@ function startHeartGame() {
     let horizontal = 5 + Math.random() * 90;
     heart.style.left = horizontal + "%";
     heart.style.top = "0px";
-
     gameArea.appendChild(heart);
 
     let vertical = 0;
@@ -461,7 +625,6 @@ function startHeartGame() {
             showStage("heartMessageStage");
           }, 1200);
         }
-
         return;
       }
 
@@ -470,7 +633,6 @@ function startHeartGame() {
         heart.remove();
       }
     }, 45);
-
   }, 900);
 }
 
@@ -569,12 +731,9 @@ function answerPersonal(answer) {
 }
 
 loadPersonalQuestion();
-</script>
 
 
-<script>
 /* SIX HIDDEN CHAT MEMORIES */
-
 let foundNotes = 0;
 const openedNotes = [];
 
@@ -594,7 +753,6 @@ function openNote(number, heartButton) {
     foundNotes + " / 6 memories found";
 
   const image = document.getElementById("chatImage");
-
   image.src = "chat-" + number + ".png.png";
 
   image.onerror = function() {
