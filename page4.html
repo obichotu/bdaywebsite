@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>One Last Thing, Milady ♡</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  color: #674b53;
+  font-family: Georgia, serif;
+  text-align: center;
+  background: #2d2028;
+}
+
+#birthdayVideo {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+
+.videoOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(35, 18, 29, .58);
+  z-index: -1;
+}
+
+.page {
+  width: 100%;
+  max-width: 680px;
+  margin: auto;
+  padding: 30px 18px 100px;
+  position: relative;
+  z-index: 1;
+}
+
+.eyebrow {
+  color: #f0c4d0;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+h1 {
+  color: #fff2f3;
+  font-size: 30px;
+  font-weight: normal;
+  line-height: 1.35;
+}
+
+h2 {
+  font-size: 23px;
+  font-weight: normal;
+  line-height: 1.5;
+}
+
+p {
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.stage {
+  display: none;
+  animation: appear .65s ease;
+}
+
+.stage.active {
+  display: block;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card {
+  background: rgba(255, 248, 247, .94);
+  border: 1px solid #efd8de;
+  border-radius: 24px;
+  padding: 28px 20px;
+  margin: 22px 0;
+  box-shadow: 0 12px 35px rgba(30, 10, 20, .18);
+}
+
+.primary-btn,
+.option-btn {
+  border: none;
+  border-radius: 30px;
+  padding: 13px 23px;
+  margin: 8px 4px;
+  font-family: Georgia, serif;
+  font-size: 14px;
+  cursor: pointer;
+  transition: transform .2s, opacity .2s;
+}
+
+.primary-btn {
+  background: #b8798c;
+  color: white;
+}
+
+.option-btn {
+  background: #f5e5e9;
+  color: #714d59;
+  border: 1px solid #e8cbd3;
+  min-width: 105px;
+}
+
+.primary-btn:active,
+.option-btn:active {
+  transform: scale(.96);
+}
+
+.feedback {
+  min-height: 32px;
+  color: #a45f75;
+  margin-top: 18px;
+}
+
+.choice-area {
+  margin: 25px 0;
+}
+
+.choice-area .option-btn {
+  min-width: 105px;
+  padding: 15px 18px;
+  font-size: 17px;
+}
+
+.win-message {
+  color: #a45f75;
+  font-size: 21px;
+  line-height: 1.6;
+  animation: pop .6s ease;
+}
+
+@keyframes pop {
+  0% { transform: scale(.65); opacity: 0; }
+  75% { transform: scale(1.08); opacity: 1; }
+  100% { transform: scale(1); }
+}
+
+/* EDIT GALLERY */
+
+.edit-number {
+  color: #b47b8b;
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+}
+
+.edit-video {
+  display: block;
+  width: 100%;
+  max-height: 68vh;
+  min-height: 220px;
+  background: #211820;
+  border-radius: 17px;
+  object-fit: contain;
+}
+
+.gallery-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+.gallery-controls button {
+  min-width: 110px;
+}
+
+/* APOLOGY LETTER */
+
+.letter {
+  background: #fffaf6;
+  border: 1px solid #e9cbd2;
+  border-radius: 8px;
+  padding: 30px 23px;
+  text-align: left;
+  box-shadow: 0 12px 30px rgba(70, 35, 48, .12);
+  position: relative;
+}
+
+.letter:before {
+  content: "♡";
+  display: block;
+  text-align: center;
+  color: #c58a9a;
+  font-size: 28px;
+  margin-bottom: 12px;
+}
+
+.letter p {
+  color: #76535e;
+  line-height: 2;
+}
+
+/* BIRTHDAY CAKE */
+
+.cake-area {
+  margin: 35px auto 20px;
+  height: 190px;
+  display: flex;
+  justify-content: center;
+  align-items: end;
+  position: relative;
+}
+
+.cake {
+  width: 210px;
+  height: 95px;
+  background: linear-gradient(#f8cbd4 0 25%, #e9aebd 25% 100%);
+  border-radius: 18px 18px 12px 12px;
+  position: relative;
+  box-shadow: 0 10px 0 #c9879a;
+}
+
+.cake:before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 22px;
+  top: -9px;
+  left: 0;
+  background: #fff0ed;
+  border-radius: 50%;
+}
+
+.cake:after {
+  content: "♡  ♡  ♡";
+  position: absolute;
+  width: 100%;
+  top: 34px;
+  left: 0;
+  color: #b8798c;
+  font-size: 22px;
+  letter-spacing: 9px;
+}
+
+.candle {
+  position: absolute;
+  width: 9px;
+  height: 42px;
+  background: repeating-linear-gradient(
+    45deg,
+    #fff6e9,
+    #fff6e9 5px,
+    #d995a8 5px,
+    #d995a8 9px
+  );
+  border-radius: 3px;
+  top: -50px;
+}
+
+.candle:nth-child(1) { left: 48px; }
+.candle:nth-child(2) { left: 100px; }
+.candle:nth-child(3) { right: 48px; }
+
+.flame {
+  position: absolute;
+  width: 13px;
+  height: 19px;
+  background: #ffd778;
+  border-radius: 50% 50% 45% 45%;
+  top: -20px;
+  left: -2px;
+  box-shadow: 0 0 15px #ffcf72;
+  animation: flicker .8s infinite alternate;
+}
+
+@keyframes flicker {
+  from { transform: rotate(-7deg) scale(.92); }
+  to { transform: rotate(7deg) scale(1.08); }
+}
+
+.cake-area.blown .flame {
+  display: none;
+}
+
+.birthday-wish {
+  color: #a45f75;
+  font-size: 27px;
+  line-height: 1.5;
+  animation: pop .8s ease;
+}
+
+.small-heart {
+  color: #c27f94;
+  font-size: 25px;
+  letter-spacing: 8px;
+  margin-top: 15px;
+}
+
+/* CASSETTE MUSIC PLAYER */
+
+.music-player {
+  position: fixed;
+  right: 12px;
+  bottom: 12px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 11px;
+  border-radius: 30px;
+  background: rgba(255, 248, 247, .95);
+  border: 1px solid #e8cbd3;
+  box-shadow: 0 5px 20px rgba(0,0,0,.2);
+}
+
+.music-cover {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.music-cover.playing {
+  animation: rotateCover 7s linear infinite;
+}
+
+@keyframes rotateCover {
+  to { transform: rotate(360deg); }
+}
+
+.music-button {
+  border: none;
+  background: #b8798c;
+  color: white;
+  border-radius: 20px;
+  padding: 9px 13px;
+  font-family: Georgia, serif;
+  font-size: 12px;
+}
+
+@media(max-width: 400px) {
+  h1 { font-size: 25px; }
+  .card { padding: 23px 14px; }
+  .birthday-wish { font-size: 23px; }
+}
+</style>
+</head><body>
+
+<video id="birthdayVideo" autoplay muted loop playsinline>
+  <source src="birthdayvideo1.mp4" type="video/mp4">
+</video>
+<div class="videoOverlay"></div>
+
+<audio id="birthdaySong" loop>
+  <source src="song1.mp3" type="audio/mpeg">
+</audio>
+
+<div class="music-player">
+  <img
+    id="musicCover"
+    class="music-cover"
+    src="stillwithyou.cover.jpg"
+    alt="Still With You cover"
+  >
+  <button class="music-button" id="musicToggle" onclick="toggleMusic()">
+    Play ♡
+  </button>
+</div>
+
+<main class="page">
+
+<header>
+  <div class="eyebrow">One last little adventure</div>
+  <h1>And now, one last game, Milady ♡</h1>
+</header>
+
+<!-- STAGE 1: ROCK PAPER SCISSORS -->
+
+<section id="gameStage" class="stage active">
+  <div class="card">
+    <div class="eyebrow">01 — A little competition</div>
+    <h2>Rock, Paper, Scissors!</h2>
+    <p>
+      Come on, Milady. Let's see if you can beat me.
+      Choose your move!
+    </p>
+
+    <div class="choice-area">
+      <button class="option-btn" onclick="playGame('Rock')">
+        ✊ Rock
+      </button>
+      <button class="option-btn" onclick="playGame('Paper')">
+        ✋ Paper
+      </button>
+      <button class="option-btn" onclick="playGame('Scissors')">
+        ✌️ Scissors
+      </button>
+    </div>
+
+    <p id="gameFeedback" class="feedback"></p>
+
+    <div id="winArea" style="display:none;">
+      <h2 class="win-message">
+        Ahah how could i win against you?
+      </h2>
+      <p>You're simply unbeatable, Milady. ♡</p>
+      <button class="primary-btn" onclick="showStage('galleryStage')">
+        Come see your edits ♡
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- STAGE 2: EDIT GALLERY -->
+
+<section id="galleryStage" class="stage">
+  <div class="card">
+    <div class="eyebrow">02 — A little collection</div>
+    <h2>Some edits for you, Manasvi ♡</h2>
+    <p>Take your time. There's no rush here.</p>
+
+    <div class="edit-number" id="editNumber">
+      EDIT 1 OF 6
+    </div>
+
+    <video
+      id="editVideo"
+      class="edit-video"
+      controls
+      playsinline
+      preload="metadata"
+    >
+      <source src="edit1.mp4" type="video/mp4">
+      Your browser does not support this video.
+    </video>
+
+    <div class="gallery-controls">
+      <button
+        class="option-btn"
+        id="backEdit"
+        onclick="changeEdit(-1)"
+        disabled
+      >
+        ← Back
+      </button>
+
+      <button
+        class="primary-btn"
+        id="nextEdit"
+        onclick="changeEdit(1)"
+      >
+        Next →
+      </button>
+    </div>
+
+    <p id="galleryFeedback" class="feedback"></p>
+
+    <button
+      class="primary-btn"
+      id="finishGallery"
+      style="display:none;"
+      onclick="showStage('endingStage')"
+    >
+      One last thing, Milady ♡
+    </button>
+  </div>
+</section>
+
+<!-- STAGE 3: APOLOGY AND BIRTHDAY -->
+
+<section id="endingStage" class="stage">
+  <div class="card">
+    <div class="eyebrow">03 — Before you go</div>
+    <h2>A little letter for you</h2>
+
+    <div class="letter">
+      <p>To my Manasvi,</p>
+
+      <p>
+        im so sorry i rushed things so bad
+      </p>
+
+      <p>
+        I hope you know that every little thing here was made
+        with you in mind. I wish I could have made everything
+        more perfect, but I hope you still felt all the love
+        behind it.
+      </p>
+
+      <p>
+        You deserve all the time, care, and happiness in the world.
+        Thank you for being you, my love.
+      </p>
+
+      <p>With all my love,<br>Your Obi ♡</p>
+    </div>
+
+    <div class="cake-area" id="cakeArea">
+      <div class="cake">
+        <div class="candle">
+          <div class="flame"></div>
+        </div>
+        <div class="candle">
+          <div class="flame"></div>
+        </div>
+        <div class="candle">
+          <div class="flame"></div>
+        </div>
+      </div>
+    </div>
+
+    <p>Make a wish, Milady. ♡</p>
+
+    <button class="primary-btn" id="blowButton" onclick="blowCandles()">
+      Blow the candles 🎂
+    </button>
+
+    <div id="birthdayEnding" style="display:none;">
+      <h1 class="birthday-wish">
+        HAPPY BIRTHDAY MANASVI SAN!
+      </h1>
+      <p>
+        I adore you. Always. ♡
+      </p>
+      <div class="small-heart">♡ ♡ ♡</div>
+    </div>
+  </div>
+</section>
+
+</main><script>
+/* PAGE SWITCHING */
+
+function showStage(stageId) {
+  document.querySelectorAll(".stage").forEach(stage => {
+    stage.classList.remove("active");
+  });
+
+  document.getElementById(stageId).classList.add("active");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/* ROCK PAPER SCISSORS — SHE ALWAYS WINS */
+
+let gameWon = false;
+
+function playGame(playerChoice) {
+  if (gameWon) return;
+
+  const winningMoves = {
+    Rock: "Scissors",
+    Paper: "Rock",
+    Scissors: "Paper"
+  };
+
+  const computerChoice = winningMoves[playerChoice];
+
+  document.getElementById("gameFeedback").textContent =
+    "You chose " + playerChoice + "... I chose " +
+    computerChoice + ". Well, look at that!";
+
+  gameWon = true;
+
+  document.querySelectorAll(".choice-area button").forEach(button => {
+    button.disabled = true;
+    button.style.opacity = ".6";
+  });
+
+  setTimeout(() => {
+    document.getElementById("winArea").style.display = "block";
+  }, 900);
+}
+
+/* SIX EDIT VIDEOS */
+
+let currentEdit = 1;
+const totalEdits = 6;
+
+function loadEdit() {
+  const video = document.getElementById("editVideo");
+
+  video.pause();
+  video.src = "edit" + currentEdit + ".mp4";
+  video.load();
+
+  document.getElementById("editNumber").textContent =
+    "EDIT " + currentEdit + " OF " + totalEdits;
+
+  document.getElementById("backEdit").disabled =
+    currentEdit === 1;
+
+  document.getElementById("nextEdit").style.display =
+    currentEdit === totalEdits ? "none" : "inline-block";
+
+  document.getElementById("finishGallery").style.display =
+    currentEdit === totalEdits ? "inline-block" : "none";
+
+  document.getElementById("galleryFeedback").textContent =
+    currentEdit === totalEdits
+      ? "That's all six, Milady. ♡"
+      : "";
+}
+
+function changeEdit(direction) {
+  const next = currentEdit + direction;
+
+  if (next < 1 || next > totalEdits) return;
+
+  currentEdit = next;
+  loadEdit();
+}
+
+/* BLOW OUT THE CANDLES */
+
+function blowCandles() {
+  document.getElementById("cakeArea").classList.add("blown");
+
+  document.getElementById("blowButton").style.display = "none";
+
+  document.getElementById("birthdayEnding").style.display = "block";
+
+  window.scrollTo({
+    top: document.body.scrollHeight,
+    behavior: "smooth"
+  });
+}
+
+/* BACKGROUND MUSIC PLAYER */
+
+const birthdaySong = document.getElementById("birthdaySong");
+const musicCover = document.getElementById("musicCover");
+const musicToggle = document.getElementById("musicToggle");
+
+birthdaySong.volume = 0.18;
+
+function updateMusicPlayer() {
+  if (birthdaySong.paused) {
+    musicToggle.textContent = "Play ♡";
+    musicCover.classList.remove("playing");
+  } else {
+    musicToggle.textContent = "Pause ♡";
+    musicCover.classList.add("playing");
+  }
+}
+
+function saveSongPosition() {
+  if (!isNaN(birthdaySong.currentTime)) {
+    sessionStorage.setItem(
+      "birthdaySongTime",
+      birthdaySong.currentTime
+    );
+  }
+}
+
+function toggleMusic() {
+  if (birthdaySong.paused) {
+    birthdaySong.play()
+      .then(updateMusicPlayer)
+      .catch(() => {
+        musicToggle.textContent = "Tap to play ♡";
+      });
+  } else {
+    birthdaySong.pause();
+    updateMusicPlayer();
+  }
+}
+
+birthdaySong.addEventListener("play", updateMusicPlayer);
+birthdaySong.addEventListener("pause", updateMusicPlayer);
+birthdaySong.addEventListener("timeupdate", saveSongPosition);
+
+window.addEventListener("beforeunload", saveSongPosition);
+
+/* RESTORE THE SONG POSITION FROM THE PREVIOUS PAGE */
+
+const savedSongTime = sessionStorage.getItem("birthdaySongTime");
+
+if (savedSongTime !== null) {
+  birthdaySong.addEventListener("loadedmetadata", function restoreSong() {
+    birthdaySong.currentTime = Number(savedSongTime);
+    birthdaySong.removeEventListener("loadedmetadata", restoreSong);
+  });
+}
+
+/* TRY AUTOPLAY — THE PLAY BUTTON REMAINS AVAILABLE */
+
+birthdaySong.play()
+  .then(updateMusicPlayer)
+  .catch(() => {
+    updateMusicPlayer();
+  });
+
+</script>
+
+</body>
+</html>
