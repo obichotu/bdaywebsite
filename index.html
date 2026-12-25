@@ -4,367 +4,513 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>A Birthday Surprise 🎀</title>
+<title>A Birthday Surprise ♡</title>
 
 <style>
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 body {
-    min-height: 100vh;
-    background: linear-gradient(135deg, #ffc0cb, #ffb6d9, #ffe4ec);
-    font-family: 'Segoe UI', sans-serif;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    overflow: hidden;
-    text-align: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  font-family: Georgia, 'Times New Roman', serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow-x: hidden;
+  background: #eadadd;
+  color: #65434d;
+  padding: 24px 14px 105px;
 }
 
-/* BACKGROUND VIDEO */
-
+/* FULL-SCREEN BACKGROUND EDIT */
 #birthdayVideo {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: none;
-    z-index: 0;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -3;
+  background: #eadadd;
 }
 
 .videoOverlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(255, 150, 190, 0.35);
-    display: none;
-    z-index: 1;
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(75, 35, 48, 0.40),
+    rgba(231, 190, 198, 0.35)
+  );
+  z-index: -2;
+}
+
+/* FLOATING BALLOONS */
+.balloon {
+  position: fixed;
+  bottom: -130px;
+  z-index: -1;
+  font-size: 35px;
+  pointer-events: none;
+  animation: balloonFloat linear forwards;
+}
+
+@keyframes balloonFloat {
+  from { transform: translateY(0) rotate(-8deg); opacity: 0; }
+  10% { opacity: 0.9; }
+  to { transform: translateY(-125vh) rotate(12deg); opacity: 0; }
 }
 
 /* MAIN CARD */
-
 .container {
-    position: relative;
-    background: rgba(255,255,255,0.75);
-    padding: 40px 25px;
-    border-radius: 25px;
-    width: 90%;
-    max-width: 450px;
-    box-shadow: 0 10px 35px rgba(255,20,100,0.2);
-    z-index: 3;
-    backdrop-filter: blur(8px);
+  position: relative;
+  z-index: 2;
+  width: min(92%, 440px);
+  padding: 38px 25px;
+  border: 1px solid rgba(255,255,255,0.75);
+  border-radius: 26px;
+  background: rgba(255, 248, 246, 0.89);
+  backdrop-filter: blur(13px);
+  -webkit-backdrop-filter: blur(13px);
+  box-shadow: 0 18px 55px rgba(55, 20, 35, 0.22);
+  animation: cardAppear 1s ease both;
+}
+
+@keyframes cardAppear {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.eyebrow {
+  color: #a87582;
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 17px;
 }
 
 h1 {
-    color: #e84393;
-    font-size: 30px;
-    margin-bottom: 15px;
+  color: #895866;
+  font-size: clamp(27px, 7vw, 36px);
+  line-height: 1.25;
+  margin-bottom: 15px;
+  font-weight: normal;
 }
 
 p {
-    color: #b83280;
-    margin-bottom: 25px;
-    font-size: 17px;
+  color: #87616a;
+  font-family: Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
+  margin-bottom: 19px;
+}
+
+.divider {
+  width: 55px;
+  height: 1px;
+  background: #d5aeb7;
+  margin: 20px auto;
+}
+
+.age-label {
+  display: block;
+  color: #895866;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  margin: 10px 0 12px;
 }
 
 input {
-    width: 100%;
-    padding: 14px;
-    border: 2px solid #ff80ab;
-    border-radius: 15px;
-    outline: none;
-    font-size: 17px;
-    text-align: center;
-    margin-bottom: 18px;
-    background: white;
+  display: block;
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #d8b2ba;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.85);
+  color: #65434d;
+  font-size: 17px;
+  text-align: center;
+  outline: none;
+  margin-bottom: 17px;
+}
+
+input:focus {
+  border-color: #a87582;
+  box-shadow: 0 0 0 3px rgba(168,117,130,0.13);
 }
 
 button {
-    padding: 13px 28px;
-    border: none;
-    border-radius: 30px;
-    background: #ff4f91;
-    color: white;
-    font-size: 17px;
-    cursor: pointer;
-    transition: 0.3s;
+  border: none;
+  border-radius: 30px;
+  padding: 13px 25px;
+  background: #a87582;
+  color: white;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+button:active {
+  transform: scale(0.97);
 }
 
 button:hover {
-    background: #e84393;
-    transform: scale(1.06);
+  background: #895866;
 }
 
 .hidden {
-    display: none !important;
+  display: none !important;
 }
 
 #error {
-    color: #d63031;
-    margin-top: 15px;
-    margin-bottom: 0;
+  color: #a14f61;
+  font-size: 13px;
+  margin: 14px 0 0;
+  min-height: 20px;
 }
 
 #nextBtn {
-    margin-top: 20px;
-    background: #d63384;
-    animation: popIn 0.7s ease;
+  margin-top: 12px;
+  background: #895866;
+  animation: cardAppear 0.8s ease both;
 }
 
-/* FLOATING HEARTS */
-
-.heart {
-    position: fixed;
-    bottom: -30px;
-    animation: floatUp 7s linear forwards;
-    font-size: 25px;
-    pointer-events: none;
-    z-index: 2;
+#videoMessage {
+  margin-top: 18px;
 }
 
-@keyframes floatUp {
-    0% {
-        transform: translateY(0) rotate(0deg);
-        opacity: 1;
-    }
-
-    100% {
-        transform: translateY(-110vh) rotate(360deg);
-        opacity: 0;
-    }
+/* SOLosis COMPANION */
+.solosis {
+  display: block;
+  width: 112px;
+  height: 112px;
+  object-fit: contain;
+  margin: 0 auto 15px;
+  animation: solosisFloat 3s ease-in-out infinite;
+  filter: drop-shadow(0 8px 9px rgba(80,45,60,0.15));
 }
 
-/* NEXT BUTTON ANIMATION */
-
-@keyframes popIn {
-    0% {
-        transform: scale(0);
-        opacity: 0;
-    }
-
-    70% {
-        transform: scale(1.15);
-    }
-
-    100% {
-        transform: scale(1);
-        opacity: 1;
-    }
+@keyframes solosisFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
 }
 
+/* FALOODA DECORATION */
+.falooda {
+  font-size: 29px;
+  margin: 8px 0 16px;
+  animation: dessertBob 3s ease-in-out infinite;
+}
+
+@keyframes dessertBob {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(4deg); }
+}
+
+/* CASSETTE / ROTATING COVER PLAYER */
+.music-player {
+  position: fixed;
+  right: 15px;
+  bottom: 15px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 13px 9px 9px;
+  border: 1px solid rgba(255,255,255,0.8);
+  border-radius: 50px;
+  background: rgba(255,248,246,0.94);
+  box-shadow: 0 6px 24px rgba(55,20,35,0.2);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-family: Arial, sans-serif;
+}
+
+.cover-wrap {
+  width: 49px;
+  height: 49px;
+  flex: 0 0 49px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid #c99aa5;
+  animation: spinCover 9s linear infinite;
+  animation-play-state: paused;
+}
+
+.cover-wrap.playing {
+  animation-play-state: running;
+}
+
+.cover-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.player-info {
+  text-align: left;
+  min-width: 85px;
+}
+
+.player-title {
+  color: #79505b;
+  font-size: 11px;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+#musicButton {
+  padding: 8px 12px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+@keyframes spinCover {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 380px) {
+  .container { padding: 30px 19px; }
+  .music-player { right: 9px; bottom: 9px; }
+  .cover-wrap { width: 43px; height: 43px; flex-basis: 43px; }
+  .player-info { min-width: 72px; }
+}
+
+/* REDUCED MOTION */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
 </style>
 </head>
 
 <body>
 
-<!-- MUTED BACKGROUND VIDEO -->
-
-<video id="birthdayVideo" muted playsinline preload="auto">
-    <source src="video1.mp4" type="video/mp4">
+<!-- BACKGROUND VIDEO -->
+<video id="birthdayVideo" autoplay muted playsinline preload="auto">
+  <source src="birthdayvideo1.mp4" type="video/mp4">
 </video>
 
-<div class="videoOverlay" id="videoOverlay"></div>
-
+<div class="videoOverlay"></div>
 
 <!-- BACKGROUND SONG -->
-
 <audio id="birthdaySong" src="song1.mp3" loop preload="auto"></audio>
 
-
-<!-- MAIN CONTAINER -->
-
-<div class="container">
-
-    <!-- AGE SECTION -->
-
-    <div id="ageSection">
-
-        <h1>Heyyyyy palange madam.🎀</h1>
-
-        <p>Icecream Falooda awaits you ahead💙</p>
-
-        <h3 style="color:#d63384; margin-bottom:15px;">
-            Enter your new age 🎂
-        </h3>
-
-        <input
-            type="number"
-            id="age"
-            placeholder="Enter your age"
-        >
-
-        <button id="enterBtn" onclick="checkAge()">
-            ENTER 💌
-        </button>
-
-        <p id="error"></p>
-
-    </div>
-
-
-    <!-- BIRTHDAY SURPRISE SECTION -->
-
-    <div id="surpriseSection" class="hidden">
-
-        <h1>AREYYY DEVAA!! 🥳💗</h1>
-
-        <p>Happy 20th Birthday, mushroom san!! 🎂</p>
-
-        <p id="videoMessage">
-            A little surprise for you... 💕
-            <br>
-            Enjoy this moment! 🎀
-        </p>
-
-        <button
-            id="nextBtn"
-            class="hidden"
-            onclick="goNext()"
-        >
-            NEXT PAGE → 💖
-        </button>
-
-    </div>
-
+<!-- CASSETTE PLAYER -->
+<div class="music-player">
+  <div class="cover-wrap" id="coverWrap">
+    <img src="stillwithyou.cover.jpg" alt="Still With You cover">
+  </div>
+  <div class="player-info">
+    <div class="player-title">Still With You ♡</div>
+    <button id="musicButton" onclick="toggleMusic()">▶ Play</button>
+  </div>
 </div>
 
+<!-- FLOATING BALLOONS -->
+<div id="balloonLayer"></div>
+
+<!-- MAIN BIRTHDAY CARD -->
+<main class="container">
+
+  <!-- AGE CHALLENGE -->
+  <section id="ageSection">
+    <div class="eyebrow">A little birthday surprise</div>
+
+    <img class="solosis" src="solosis.gif" alt="Solosis">
+
+    <h1>Heyyyyy palange madam. 🎀</h1>
+
+    <p>Falooda icecream awaits you!</p>
+
+    <div class="falooda">🍨 ♡</div>
+
+    <div class="divider"></div>
+
+    <label class="age-label" for="age">Enter your new age 🎂</label>
+
+    <input
+      type="number"
+      id="age"
+      placeholder="Your new age"
+      inputmode="numeric"
+    >
+
+    <button id="enterBtn" onclick="checkAge()">ENTER 💌</button>
+
+    <p id="error"></p>
+  </section>
+
+  <!-- BIRTHDAY REVEAL -->
+  <section id="surpriseSection" class="hidden">
+    <div class="eyebrow">A special day for someone special</div>
+
+    <h1>AREYYY DEVAA!! 🥳💗</h1>
+
+    <p>Happy 20th Birthday, mushroom san!! 🎂</p>
+
+    <div class="divider"></div>
+
+    <p id="videoMessage">You're finally growing up now? milady.</p>
+
+    <button id="nextBtn" class="hidden" onclick="goNext()">
+      NEXT PAGE → 💖
+    </button>
+  </section>
+
+</main>
 
 <script>
+// BACKGROUND VIDEO
+const birthdayVideo = document.getElementById("birthdayVideo");
+
+birthdayVideo.play().catch(() => {
+  // Some mobile browsers may wait for user interaction.
+});
+
+// MUSIC PLAYER
+const birthdaySong = document.getElementById("birthdaySong");
+const musicButton = document.getElementById("musicButton");
+const coverWrap = document.getElementById("coverWrap");
+
+birthdaySong.volume = 0.18;
+
+function updateMusicPlayer() {
+  if (birthdaySong.paused) {
+    musicButton.textContent = "▶ Play";
+    coverWrap.classList.remove("playing");
+  } else {
+    musicButton.textContent = "Ⅱ Pause";
+    coverWrap.classList.add("playing");
+  }
+}
+
+function toggleMusic() {
+  if (birthdaySong.paused) {
+    birthdaySong.play().then(() => {
+      updateMusicPlayer();
+    }).catch(() => {
+      musicButton.textContent = "Tap to play";
+    });
+  } else {
+    birthdaySong.pause();
+    updateMusicPlayer();
+  }
+}
+
+birthdaySong.addEventListener("play", updateMusicPlayer);
+birthdaySong.addEventListener("pause", updateMusicPlayer);
+
+// RESTORE SONG POSITION IF RETURNING TO THIS PAGE
+const savedSongTime = sessionStorage.getItem("birthdaySongTime");
+
+if (savedSongTime) {
+  birthdaySong.addEventListener("loadedmetadata", function restoreSong() {
+    birthdaySong.currentTime = Number(savedSongTime);
+    birthdaySong.removeEventListener("loadedmetadata", restoreSong);
+  });
+}
+
+// SAVE SONG POSITION WHEN LEAVING
+window.addEventListener("pagehide", function() {
+  if (Number.isFinite(birthdaySong.currentTime)) {
+    sessionStorage.setItem(
+      "birthdaySongTime",
+      birthdaySong.currentTime
+    );
+  }
+});
 
 // AGE VERIFICATION
-
 function checkAge() {
+  const age = document.getElementById("age").value;
+  const error = document.getElementById("error");
 
-    let age = document.getElementById("age").value;
+  if (age === "20") {
+    document.getElementById("ageSection").classList.add("hidden");
+    document.getElementById("surpriseSection").classList.remove("hidden");
 
-    let error = document.getElementById("error");
+    error.textContent = "";
 
-    if (age === "20") {
-
-        // Hide age section
-
-        document.getElementById("ageSection").classList.add("hidden");
-
-        // Show surprise section
-
-        document.getElementById("surpriseSection").classList.remove("hidden");
-
-        // Get video and song
-
-        let video = document.getElementById("birthdayVideo");
-
-        let song = document.getElementById("birthdaySong");
-
-        // Show video
-
-        video.style.display = "block";
-
-        document.getElementById("videoOverlay").style.display = "block";
-
-        // Keep video muted
-
-        video.muted = true;
-
-        // Start video
-
-        video.currentTime = 0;
-
-        video.play().catch(() => {
-
-            document.getElementById("videoMessage").innerHTML =
-            "Video couldn't play. Please check birthday.mp4 🎀";
-
-        });
-
-        // Start background song
-
-        song.currentTime = 0;
-
-        song.play().catch(() => {
-
-            document.getElementById("videoMessage").innerHTML =
-            "Please check that song1.mp3 is in your folder 💗";
-
-        });
-
+    // Start the quiet background song after her tap.
+    if (birthdaySong.paused) {
+      birthdaySong.play().then(updateMusicPlayer).catch(() => {
+        updateMusicPlayer();
+      });
     }
 
-    else {
+    // Start the birthday edit.
+    birthdayVideo.currentTime = 0;
+    birthdayVideo.play().catch(() => {
+      document.getElementById("videoMessage").textContent =
+        "Tap the video area or try again to play the birthday edit ♡";
+    });
 
-        error.innerHTML =
-        "tsk tsk you don't even know your new age! 😭";
-
-    }
-
+  } else {
+    error.textContent =
+      "nuh uh you don't even know your new age? smh";
+  }
 }
 
-
-// ENTER KEY SUPPORT
-
-document.getElementById("age").addEventListener("keydown", function(e) {
-
-    if (e.key === "Enter") {
-
-        checkAge();
-
-    }
-
+// PRESS ENTER TO SUBMIT AGE
+document.getElementById("age").addEventListener("keydown", function(event) {
+  if (event.key === "Enter") {
+    checkAge();
+  }
 });
 
+// SHOW NEXT PAGE BUTTON WHEN EDIT ENDS
+birthdayVideo.addEventListener("ended", function() {
+  document.getElementById("nextBtn").classList.remove("hidden");
 
-// SHOW NEXT BUTTON WHEN VIDEO ENDS
-
-document.getElementById("birthdayVideo").addEventListener("ended", function() {
-
-    document.getElementById("nextBtn").classList.remove("hidden");
-
-    document.getElementById("videoMessage").innerHTML =
+  document.getElementById("videoMessage").textContent =
     "SURPRISEEE!! YOU MADE IT TO THE END! 🥳💗";
-
 });
 
-
-// NEXT PAGE NAVIGATION
-
+// NEXT PAGE
 function goNext() {
-
-    window.location.href = "page2.html";
-
+  window.location.href = "page2.html";
 }
 
+// FLOATING BALLOONS
+const balloonLayer = document.getElementById("balloonLayer");
 
-// FLOATING HEARTS
+function createBalloon() {
+  const balloon = document.createElement("div");
+  balloon.className = "balloon";
 
-setInterval(function() {
+  const balloons = ["🎈", "🎈", "🎀", "♡"];
+  balloon.textContent =
+    balloons[Math.floor(Math.random() * balloons.length)];
 
-    let heart = document.createElement("div");
+  balloon.style.left = Math.random() * 95 + "vw";
+  balloon.style.animationDuration = (8 + Math.random() * 5) + "s";
+  balloon.style.fontSize = (24 + Math.random() * 18) + "px";
 
-    heart.className = "heart";
+  balloonLayer.appendChild(balloon);
 
-    heart.innerHTML = ["💗", "💕", "💖", "🎀"][
-        Math.floor(Math.random() * 4)
-    ];
+  setTimeout(() => {
+    balloon.remove();
+  }, 14000);
+}
 
-    heart.style.left = Math.random() * 100 + "vw";
+setInterval(createBalloon, 1300);
 
-    document.body.appendChild(heart);
-
-    setTimeout(() => {
-
-        heart.remove();
-
-    }, 7000);
-
-}, 700);
-
+// START WITH A FEW BALLOONS
+for (let i = 0; i < 4; i++) {
+  setTimeout(createBalloon, i * 500);
+}
 </script>
 
 </body>
 </html>
-
-
-
