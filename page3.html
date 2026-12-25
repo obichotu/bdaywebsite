@@ -3,414 +3,463 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A Little Adventure for Milady ♡</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Adventure for Milady</title>
+
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
-  padding: 20px 14px;
   min-height: 100vh;
-  background: linear-gradient(145deg,#f8e8eb,#fff8f3);
-  color: #704b57;
-  font-family: Georgia,serif;
+  background: linear-gradient(145deg, #f8e8eb, #fff8f3);
+  color: #674b53;
+  font-family: Georgia, serif;
   text-align: center;
 }
 
-.page { max-width: 560px; margin: auto; }
-header { padding: 12px 5px 20px; }
+.page {
+  width: 100%;
+  max-width: 650px;
+  margin: auto;
+  padding: 30px 18px 55px;
+}
+
+header {
+  margin-bottom: 28px;
+}
 
 .eyebrow {
-  color: #b47c8c;
+  color: #b47b8b;
   font-size: 12px;
-  letter-spacing: 2px;
+  letter-spacing: 3px;
   text-transform: uppercase;
 }
 
-h1 { font-size: 32px; font-weight: normal; }
-h2 { font-size: 24px; font-weight: normal; }
+h1 {
+  font-size: 30px;
+  font-weight: normal;
+  margin: 12px 0;
+}
 
-.subtitle,.description {
-  color: #99717d;
+h2 {
+  font-size: 23px;
+  font-weight: normal;
+}
+
+p {
   line-height: 1.8;
+  font-size: 15px;
 }
 
 .stage {
   display: none;
-  background: rgba(255,255,255,.85);
-  border: 1px solid #f0d6dd;
-  border-radius: 22px;
-  padding: 25px 18px;
-  margin: 15px auto;
-  box-shadow: 0 8px 25px rgba(130,80,100,.07);
+  animation: appear .6s ease;
 }
 
-.stage.active { display: block; }
+.stage.active {
+  display: block;
+}
 
-button {
-  font-family: Georgia,serif;
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card {
+  background: rgba(255,255,255,.72);
+  border: 1px solid #efd8de;
+  border-radius: 22px;
+  padding: 25px 18px;
+  margin: 20px 0;
+  box-shadow: 0 8px 25px rgba(130,80,95,.07);
+}
+
+.primary-btn,
+.option-btn {
+  border: none;
+  border-radius: 30px;
+  padding: 13px 22px;
+  margin: 8px 4px;
+  font-family: Georgia, serif;
+  font-size: 14px;
   cursor: pointer;
 }
 
-.primary-btn,.option-btn {
-  display: block;
-  width: 100%;
-  max-width: 340px;
-  margin: 12px auto;
-  padding: 14px 18px;
-  border: 1px solid #d9a9b8;
-  border-radius: 30px;
-  font-size: 16px;
-  background: #d9a9b8;
+.primary-btn {
+  background: #b8798c;
   color: white;
 }
 
 .option-btn {
-  background: #fff8f7;
-  color: #805866;
+  background: #f5e5e9;
+  color: #714d59;
+  border: 1px solid #e8cbd3;
+  min-width: 125px;
 }
 
-button:disabled {
-  opacity: .4;
-  cursor: not-allowed;
+.primary-btn:active,
+.option-btn:active {
+  transform: scale(.97);
 }
 
 .feedback {
-  min-height: 48px;
-  line-height: 1.7;
-  color: #ad6e83;
+  color: #a45f75;
+  min-height: 30px;
+  margin-top: 15px;
 }
-
-.counter { color: #a96e82; }
 
 #gameArea {
-  display: none;
-  position: relative;
-  width: 100%;
   height: 300px;
+  background: #fff7f5;
+  border: 1px solid #efd8de;
+  border-radius: 20px;
+  position: relative;
   overflow: hidden;
-  border-radius: 16px;
-  background: #fff1f3;
-  border: 1px solid #efd1d9;
-  touch-action: none;
-}
-
-#basket {
-  position: absolute;
-  bottom: 10px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 65px;
-  height: 38px;
-  border: 2px solid #c78399;
-  border-radius: 8px 8px 25px 25px;
-  color: #c78399;
-  background: #fff8f7;
-  font-size: 25px;
+  margin: 20px 0;
 }
 
 .falling-heart {
   position: absolute;
-  top: -30px;
-  color: #c87991;
-  font-size: 25px;
+  font-size: 30px;
+  cursor: pointer;
+  user-select: none;
 }
 
-.small-text { color: #a17b86; font-size: 13px; }
-
-.love-note {
-  background: #fff4f4;
-  padding: 18px;
-  border-radius: 15px;
-  line-height: 1.9;
-  margin: 15px 0;
+#basket {
+  font-size: 35px;
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
 }
 
 .treasure-map {
   position: relative;
-  width: 100%;
-  height: 260px;
-  margin: 20px auto;
-  border-radius: 18px;
-  background: #fff9f7;
-  border: 1px dashed #edcbd5;
-  overflow: hidden;
+  height: 330px;
+  margin: 20px 0;
+  border: 1px dashed #d8aab7;
+  border-radius: 22px;
+  background: #fff8f5;
 }
 
 .hidden-heart {
   position: absolute;
-  width: 42px;
-  height: 42px;
-  padding: 0;
   border: none;
   background: transparent;
-  color: #e8cbd3;
-  font-size: 23px;
-  opacity: .65;
+  color: #e9cbd3;
+  font-size: 30px;
+  cursor: pointer;
+  padding: 8px;
 }
 
-.hidden-heart:active { transform: scale(1.4); }
-.hidden-heart.found { color: #c78399; opacity: 1; }
-
-.hidden-heart:nth-child(1) { top: 12%; left: 12%; }
-.hidden-heart:nth-child(2) { top: 65%; left: 75%; }
-.hidden-heart:nth-child(3) { top: 35%; left: 47%; }
-.hidden-heart:nth-child(4) { top: 75%; left: 23%; }
-.hidden-heart:nth-child(5) { top: 12%; left: 82%; }
-
-.chat-picture,.final-picture {
-  max-width: 100%;
-  max-height: 420px;
-  object-fit: contain;
-  border-radius: 14px;
-  margin: 12px auto;
+.hidden-heart.found {
+  color: #b66c83;
+  transform: scale(1.2);
 }
 
-.final-picture { width: 100%; }
+.hidden-heart:nth-child(1) {
+  top: 12%;
+  left: 13%;
+}
+.hidden-heart:nth-child(2) {
+  top: 22%;
+  right: 15%;
+}
+.hidden-heart:nth-child(3) {
+  top: 48%;
+  left: 43%;
+}
+.hidden-heart:nth-child(4) {
+  bottom: 15%;
+  left: 17%;
+}
+.hidden-heart:nth-child(5) {
+  bottom: 18%;
+  right: 15%;
+}
+.hidden-heart:nth-child(6) {
+  top: 5%;
+  left: 48%;
+}
 
 #notePopup {
   display: none;
   position: fixed;
   inset: 0;
   z-index: 10;
-  background: rgba(70,40,50,.85);
+  background: rgba(50,30,38,.72);
   align-items: center;
   justify-content: center;
   padding: 20px;
 }
 
+#notePopup.show {
+  display: flex;
+}
+
 .popup-card {
-  background: #fff8f7;
+  background: #fff8f5;
+  border-radius: 20px;
   padding: 18px;
-  border-radius: 18px;
+  max-width: 440px;
   width: 100%;
-  max-width: 420px;
+}
+
+#chatImage {
+  width: 100%;
+  max-height: 65vh;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+.final-photo {
+  width: 100%;
+  max-width: 320px;
+  border-radius: 20px;
+  margin: 15px auto;
+  display: block;
+}
+
+@media(max-width: 400px) {
+  h1 {
+    font-size: 25px;
+  }
+  .card {
+    padding: 20px 13px;
+  }
 }
 </style>
 </head>
+
 <body>
 <main class="page">
 
 <header>
-<p class="eyebrow">A little birthday adventure</p>
-<h1>For Milady ♡</h1>
-<p class="subtitle">A few little challenges, made just for you.</p>
+  <div class="eyebrow">A little something for you</div>
+  <h1>Our Little Adventure ♡</h1>
 </header>
 
-<section class="stage active" id="stage1">
-<p class="eyebrow">01 — A little challenge</p>
-<h2>Catch the heart pieces ♡</h2>
-<p class="description">
-Catch ten little pieces of a heart, Milady.
-Move your basket and catch them as they fall.
-</p>
-<div class="counter" id="heartCounter">0 / 9 heart pieces</div>
-<div id="gameArea"><div id="basket">♡</div></div>
-<p class="small-text" id="gameInstructions">
-Tap Start, then drag your basket left and right.
-</p>
-<button class="primary-btn" id="startHearts" onclick="startHeartGame()">
-Start the little game ♡
-</button>
-<p class="feedback" id="heartMessage"></p>
+<!-- STAGE 1: CATCH HEARTS -->
+<section id="stage1" class="stage active">
+  <div class="card">
+    <div class="eyebrow">01 — A little challenge</div>
+    <h2>Catch the pieces of my heart ♡</h2>
+    <p>Catch ten little pieces of a heart for me, Milady!</p>
+    <p id="heartCount">0 / 9 caught</p>
+
+    <div id="gameArea">
+      <div id="basket">♡</div>
+    </div>
+
+    <button class="primary-btn" id="startHearts" onclick="startHeartGame()">
+      Start catching ♡
+    </button>
+    <p id="heartFeedback" class="feedback"></p>
+  </div>
 </section>
 
-<section class="stage" id="heartMessageStage">
-<p class="eyebrow">A little secret</p>
-<h2>You did it, Milady ♡</h2>
-<div class="love-note">
-Milady, your task was to catch ten pieces of a heart, but you caught only nine. That's because you already had one piece of mine with you. And that makes ten.
-</div>
-<button class="primary-btn" onclick="showStage('foodStage')">
-Continue, Milady ♡
-</button>
+<!-- HEART MESSAGE -->
+<section id="heartMessageStage" class="stage">
+  <div class="card">
+    <div class="eyebrow">A little secret</div>
+    <h2>Milady, your task was to catch ten pieces of a heart, but you caught only nine. That's because you already had one piece of mine with you. And that makes ten.</h2>
+    <button class="primary-btn" onclick="showStage('foodStage')">
+      Continue, Milady ♡
+    </button>
+  </div>
 </section>
 
-<section class="stage" id="foodStage">
-<p class="eyebrow">02 — Important question</p>
-<h2>Time for a food quiz!</h2>
-<p class="description">Which food would you choose, Milady?</p>
-<button class="option-btn" onclick="checkFood('Shev puri')">Shev puri</button>
-<button class="option-btn" onclick="checkFood('Idli')">Idli</button>
-<button class="option-btn" onclick="checkFood('Dosa')">Dosa</button>
-<button class="option-btn" onclick="checkFood('Matki bhat')">Matki bhat</button>
-<button class="option-btn" onclick="checkFood('Me')">Me</button>
-<p class="feedback" id="foodFeedback"></p>
+<!-- FOOD QUIZ -->
+<section id="foodStage" class="stage">
+  <div class="card">
+    <div class="eyebrow">02 — A very important question</div>
+    <h2>What's your favourite food?</h2>
+    <p>Choose wisely, Milady!</p>
+
+    <div>
+      <button class="option-btn" onclick="answerFood('Shev puri')">Shev puri</button>
+      <button class="option-btn" onclick="answerFood('Idli')">Idli</button>
+      <button class="option-btn" onclick="answerFood('Dosa')">Dosa</button>
+      <button class="option-btn" onclick="answerFood('Matki bhat')">Matki bhat</button>
+      <button class="option-btn" onclick="answerFood('Me')">Me</button>
+    </div>
+
+    <p id="foodFeedback" class="feedback"></p>
+    <button id="foodContinue" class="primary-btn" style="display:none"
+      onclick="showStage('personalStage')">
+      Continue ♡
+    </button>
+  </div>
 </section>
 
-<section class="stage" id="personalStage">
-<p class="eyebrow">03 — Let's have a lil game!</p>
-<h2>A few questions, Milady ♡</h2>
-<p class="small-text" id="personalCount">Question 1 of 4</p>
-<h2 id="personalQuestion">Who's more dramatic?</h2>
-<div id="personalOptions"></div>
-<p class="feedback" id="personalFeedback"></p>
+<!-- RELATIONSHIP QUIZ -->
+<section id="personalStage" class="stage">
+  <div class="card">
+    <div class="eyebrow">03 — Let's have a lil game!</div>
+    <h2 id="personalQuestion"></h2>
+    <div id="personalOptions"></div>
+    <p id="personalFeedback" class="feedback"></p>
+  </div>
 </section>
 
-<section class="stage" id="notesStage">
-<p class="eyebrow">04 — Little hidden treasures</p>
-<h2>Five little secrets 💌</h2>
-<p class="description">
-I've hidden five little hearts for you.
-Look closely and tap each one you find.
-</p>
-<div class="treasure-map">
-<button class="hidden-heart" onclick="openNote(1,this)">♡</button>
-<button class="hidden-heart" onclick="openNote(2,this)">♡</button>
-<button class="hidden-heart" onclick="openNote(3,this)">♡</button>
-<button class="hidden-heart" onclick="openNote(4,this)">♡</button>
-<button class="hidden-heart" onclick="openNote(5,this)">♡</button>
-</div>
-<p class="feedback" id="notesFeedback">
-0 of 5 little memories discovered ♡
-</p>
-<button class="primary-btn" id="finalButton"
-onclick="showStage('finalStage')" disabled>
-One last surprise ♡
-</button>
+<!-- SIX HIDDEN MEMORIES -->
+<section id="notesStage" class="stage">
+  <div class="card">
+    <div class="eyebrow">04 — Hidden little memories</div>
+    <h2>Find all six little hearts ♡</h2>
+    <p>Some memories are hidden. Tap each heart to uncover one.</p>
+
+    <div class="treasure-map">
+      <button class="hidden-heart" onclick="openNote(1,this)">♡</button>
+      <button class="hidden-heart" onclick="openNote(2,this)">♡</button>
+      <button class="hidden-heart" onclick="openNote(3,this)">♡</button>
+      <button class="hidden-heart" onclick="openNote(4,this)">♡</button>
+      <button class="hidden-heart" onclick="openNote(5,this)">♡</button>
+      <button class="hidden-heart" onclick="openNote(6,this)">♡</button>
+    </div>
+
+    <p id="notesFeedback" class="feedback">0 / 6 memories found</p>
+
+    <button id="finalButton" class="primary-btn"
+      disabled onclick="showStage('finalStage')">
+      Unlock your surprise ♡
+    </button>
+  </div>
 </section>
 
-<section class="stage" id="finalStage">
-<p class="eyebrow">Your final surprise</p>
-<h2>IM PROUD OF YOU, MANASVI SAN!</h2>
-<div class="love-note">
-You won the game!<br><br>
-And m- uh… here's the falooda ice cream I promised you.
-</div>
-<img class="final-picture" src="manasvi-photo.jpg"
-alt="A special picture of you that I love">
-<h2>All along, you were the only ice cream!</h2>
-<p class="description">
-I hope you know how special you are to me, Milady. ♡
-</p>
-<button class="primary-btn"
-onclick="window.location.href='page4.html'">
-Come with me to the next page, Milady!
-</button>
+<!-- FINAL REVEAL -->
+<section id="finalStage" class="stage">
+  <div class="card">
+    <div class="eyebrow">05 — Your little surprise</div>
+    <h2>IM PROUD OF YOU, MANASVI SAN!</h2>
+    <p>You won the game!</p>
+    <p>And m- uh… here's the falooda ice cream I promised you.</p>
+
+    <img class="final-photo" src="manasvi-photo.jpg"
+      alt="A special picture of you">
+
+    <h2>All along, you were the only ice cream!</h2>
+
+    <button class="primary-btn"
+      onclick="window.location.href='page4.html'">
+      Come with me to the next page, Milady!
+    </button>
+  </div>
 </section>
 
+<!-- MEMORY IMAGE POPUP -->
 <div id="notePopup">
-<div class="popup-card">
-<h2>A little memory ♡</h2>
-<img id="chatImage" class="chat-picture" src=""
-alt="A little chat memory">
-<button class="primary-btn" onclick="closeNote()">Close ♡</button>
-</div>
+  <div class="popup-card">
+    <h2>A little memory ♡</h2>
+    <img id="chatImage" src="" alt="Our chat memory">
+    <br>
+    <button class="primary-btn" onclick="closeNote()">
+      Keep this memory ♡
+    </button>
+  </div>
 </div>
 
 <script>
-function showStage(id) {
-  document.querySelectorAll(".stage").forEach(function(stage) {
+/* CHANGE BETWEEN GAME SCREENS */
+function showStage(stageId) {
+  document.querySelectorAll(".stage").forEach(stage => {
     stage.classList.remove("active");
   });
-  document.getElementById(id).classList.add("active");
-  window.scrollTo(0, 0);
+
+  document.getElementById(stageId).classList.add("active");
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
+
 
 /* HEART CATCHING GAME */
-var heartsCaught = 0;
-var heartTimer = null;
-var heartGameActive = false;
-var heartArea = document.getElementById("gameArea");
-var basket = document.getElementById("basket");
-
-function moveBasket(event) {
-  if (!heartGameActive) return;
-  var rect = heartArea.getBoundingClientRect();
-  var x = event.clientX - rect.left;
-  x = Math.max(35, Math.min(rect.width - 35, x));
-  basket.style.left = x + "px";
-}
-
-heartArea.addEventListener("pointerdown", moveBasket);
-heartArea.addEventListener("pointermove", moveBasket);
+let caughtHearts = 0;
+let heartSpawner = null;
 
 function startHeartGame() {
-  heartsCaught = 0;
-  heartGameActive = true;
+  if (heartSpawner) return;
 
-  document.getElementById("startHearts").style.display = "none";
-  document.getElementById("heartMessage").textContent = "";
-  document.getElementById("heartCounter").textContent = "0 / 9 heart pieces";
-  document.getElementById("gameInstructions").textContent =
-    "Drag your basket to catch the hearts!";
+  const area = document.getElementById("gameArea");
+  const startButton = document.getElementById("startHearts");
 
-  heartArea.style.display = "block";
+  startButton.style.display = "none";
+  document.getElementById("heartFeedback").textContent =
+    "Catch those little hearts, Milady!";
 
-  heartArea.querySelectorAll(".falling-heart").forEach(function(h) {
-    h.remove();
-  });
+  heartSpawner = setInterval(() => {
+    if (caughtHearts >= 9) {
+      clearInterval(heartSpawner);
+      heartSpawner = null;
+      return;
+    }
 
-  clearInterval(heartTimer);
-
-  heartTimer = setInterval(function() {
-    if (!heartGameActive) return;
-
-    var heart = document.createElement("div");
+    const heart = document.createElement("div");
     heart.className = "falling-heart";
-    heart.textContent = "♡";
-    heart.style.left =
-      Math.random() * (heartArea.clientWidth - 30) + "px";
-    heartArea.appendChild(heart);
+    heart.textContent = "💙";
+    heart.style.left = (5 + Math.random() * 85) + "%";
+    heart.style.top = "0px";
 
-    var position = 0;
-    var fall = setInterval(function() {
-      if (!heartGameActive || !heart.isConnected) {
-        clearInterval(fall);
-        heart.remove();
-        return;
-      }
+    area.appendChild(heart);
 
-      position += 2.5;
+    let position = 0;
+
+    const fall = setInterval(() => {
+      position += 2;
       heart.style.top = position + "px";
 
-      var hr = heart.getBoundingClientRect();
-      var br = basket.getBoundingClientRect();
-
-      if (hr.bottom >= br.top &&
-          hr.left < br.right &&
-          hr.right > br.left) {
-        heartsCaught++;
-        document.getElementById("heartCounter").textContent =
-          heartsCaught + " / 9 heart pieces";
-        heart.remove();
+      if (position > 255) {
         clearInterval(fall);
-
-        if (heartsCaught >= 9) finishHeartGame();
-      }
-
-      if (position > heartArea.clientHeight) {
         heart.remove();
-        clearInterval(fall);
       }
-    }, 25);
-  }, 800);
+    }, 45);
+
+    heart.addEventListener("click", () => {
+      if (heart.dataset.caught) return;
+
+      heart.dataset.caught = "yes";
+      caughtHearts++;
+
+      document.getElementById("heartCount").textContent =
+        caughtHearts + " / 9 caught";
+
+      clearInterval(fall);
+      heart.remove();
+
+      if (caughtHearts >= 9) {
+        clearInterval(heartSpawner);
+        heartSpawner = null;
+
+        document.getElementById("heartFeedback").textContent =
+          "You caught them all! ♡";
+
+        setTimeout(() => {
+          showStage("heartMessageStage");
+        }, 1200);
+      }
+    });
+
+  }, 850);
 }
 
-function finishHeartGame() {
-  heartGameActive = false;
-  clearInterval(heartTimer);
-  document.getElementById("heartMessage").textContent =
-    "You caught all nine! ♡";
-
-  setTimeout(function() {
-    heartArea.style.display = "none";
-    showStage("heartMessageStage");
-  }, 1000);
-}
 
 /* FOOD QUIZ */
-function checkFood(answer) {
-  var feedback = document.getElementById("foodFeedback");
+function answerFood(answer) {
+  const feedback = document.getElementById("foodFeedback");
+  const next = document.getElementById("foodContinue");
+
+  next.style.display = "none";
 
   if (answer === "Shev puri") {
-    feedback.textContent = "Correct, Milady! ♡";
-    setTimeout(function() {
-      showStage("personalStage");
-      currentQuestion = 0;
-      loadPersonalQuestion();
-    }, 900);
+    feedback.textContent = "Of course you know your favourite! ♡";
+    next.style.display = "inline-block";
   } else if (answer === "Me") {
     feedback.textContent =
       "GOODNESS… PLAY THE GAME PROPERLY! I AIN'T YOUR FOOD.";
@@ -420,100 +469,126 @@ function checkFood(answer) {
   }
 }
 
-/* FOUR PERSONAL QUESTIONS */
-var personalQuestions = [
+
+/* RELATIONSHIP QUIZ */
+const personalQuestions = [
   {
     question: "Who's more dramatic?",
     options: ["Obi", "Chashmish San"],
-    correct: "Obi"
+    answer: "Obi"
   },
   {
     question: "Who's more clingy?",
     options: ["Ray", "Manasvi"],
-    correct: "Ray"
+    answer: "Ray"
   },
   {
     question: "Who's more flirty?",
     options: ["Manasvi", "Ray"],
-    correct: "Manasvi"
+    answer: "Manasvi"
   },
   {
     question: "Who can take a bigger bite?",
     options: ["Ray", "Manasvi"],
-    correct: "Ray"
+    answer: "Ray"
   }
 ];
 
-var currentQuestion = 0;
+let personalIndex = 0;
 
 function loadPersonalQuestion() {
-  var item = personalQuestions[currentQuestion];
-
-  document.getElementById("personalCount").textContent =
-    "Question " + (currentQuestion + 1) + " of 4";
+  const question = personalQuestions[personalIndex];
 
   document.getElementById("personalQuestion").textContent =
-    item.question;
+    question.question;
 
   document.getElementById("personalFeedback").textContent = "";
 
-  var options = document.getElementById("personalOptions");
+  const options = document.getElementById("personalOptions");
   options.innerHTML = "";
 
-  item.options.forEach(function(option) {
-    var button = document.createElement("button");
+  question.options.forEach(option => {
+    const button = document.createElement("button");
+
     button.className = "option-btn";
     button.textContent = option;
 
-    button.onclick = function() {
-      if (option === item.correct) {
-        currentQuestion++;
-
-        if (currentQuestion < personalQuestions.length) {
-          loadPersonalQuestion();
-        } else {
-          showStage("notesStage");
-        }
-      } else {
-        document.getElementById("personalFeedback").textContent =
-          "Hehe, not quite, Milady! Don't tell me you've forgotten already. Give it another try, my love. ♡";
-      }
-    };
+    button.onclick = () => answerPersonal(option);
 
     options.appendChild(button);
   });
 }
+
+function answerPersonal(answer) {
+  const question = personalQuestions[personalIndex];
+  const feedback = document.getElementById("personalFeedback");
+
+  if (answer !== question.answer) {
+    feedback.textContent =
+      "Hehe, not quite, Milady! Don't tell me you've forgotten already. Give it another try, my love. ♡";
+    return;
+  }
+
+  feedback.textContent = "That's right, Milady! ♡";
+
+  document.querySelectorAll("#personalOptions button").forEach(button => {
+    button.disabled = true;
+  });
+
+  setTimeout(() => {
+    personalIndex++;
+
+    if (personalIndex < personalQuestions.length) {
+      loadPersonalQuestion();
+    } else {
+      showStage("notesStage");
+    }
+  }, 1000);
+}
+
+loadPersonalQuestion();
 </script>
 
 <script>
-/* FIVE HIDDEN CHAT NOTES */
-var openedNotes = [];
+/* SIX HIDDEN CHAT MEMORIES */
 
-function openNote(number, heart) {
-  if (openedNotes.includes(number)) return;
+let foundNotes = 0;
+const openedNotes = [];
+
+function openNote(number, heartButton) {
+  if (openedNotes.includes(number)) {
+    return;
+  }
 
   openedNotes.push(number);
-  heart.classList.add("found");
-  heart.textContent = "💙";
+  foundNotes++;
 
-  document.getElementById("chatImage").src =
-    "chat-" + number + ".jpg";
-
-  document.getElementById("notePopup").style.display = "flex";
+  heartButton.classList.add("found");
+  heartButton.textContent = "💙";
+  heartButton.disabled = true;
 
   document.getElementById("notesFeedback").textContent =
-    openedNotes.length + " of 5 little memories discovered ♡";
+    foundNotes + " / 6 memories found";
 
-  if (openedNotes.length === 5) {
-    document.getElementById("notesFeedback").textContent =
-      "You found all five memories, Milady! ♡";
+  const image = document.getElementById("chatImage");
 
+  image.src = "chat-" + number + ".png.png";
+
+  image.onerror = function() {
+    image.alt = "Could not load this memory. Please check the image filename.";
+  };
+
+  document.getElementById("notePopup").classList.add("show");
+
+  if (foundNotes === 6) {
     document.getElementById("finalButton").disabled = false;
+    document.getElementById("finalButton").textContent =
+      "All memories found! Unlock your surprise ♡";
   }
 }
 
 function closeNote() {
-  document.getElementById("notePopup").style.display = "none";
+  document.getElementById("notePopup").classList.remove("show");
 }
 </script>
 
