@@ -368,6 +368,7 @@ p {
   </div>
 </div>
 
+
 <script>
 /* CHANGE BETWEEN GAME SCREENS */
 function showStage(stageId) {
@@ -380,73 +381,97 @@ function showStage(stageId) {
 }
 
 
-/* HEART CATCHING GAME */
+/* MOVING BUCKET HEART GAME */
 let caughtHearts = 0;
 let heartSpawner = null;
+let basketPosition = 50;
+
+const gameArea = document.getElementById("gameArea");
+const basket = document.getElementById("basket");
+
+gameArea.style.touchAction = "none";
+
+function moveBasket(event) {
+  const bounds = gameArea.getBoundingClientRect();
+
+  let position =
+    ((event.clientX - bounds.left) / bounds.width) * 100;
+
+  basketPosition = Math.max(8, Math.min(92, position));
+  basket.style.left = basketPosition + "%";
+}
+
+gameArea.addEventListener("pointerdown", function(event) {
+  moveBasket(event);
+});
+
+gameArea.addEventListener("pointermove", function(event) {
+  if (event.buttons || event.pointerType === "touch") {
+    moveBasket(event);
+  }
+});
+
 
 function startHeartGame() {
   if (heartSpawner) return;
 
-  const area = document.getElementById("gameArea");
-  const startButton = document.getElementById("startHearts");
+  document.getElementById("startHearts").style.display = "none";
 
-  startButton.style.display = "none";
   document.getElementById("heartFeedback").textContent =
-    "Catch those little hearts, Milady!";
+    "Move your basket and catch the falling hearts, Milady!";
 
   heartSpawner = setInterval(() => {
-    if (caughtHearts >= 9) {
-      clearInterval(heartSpawner);
-      heartSpawner = null;
-      return;
-    }
+    if (caughtHearts >= 9) return;
 
     const heart = document.createElement("div");
     heart.className = "falling-heart";
-    heart.textContent = "💙";
-    heart.style.left = (5 + Math.random() * 85) + "%";
+    heart.textContent = "♥";
+
+    let horizontal = 5 + Math.random() * 90;
+    heart.style.left = horizontal + "%";
     heart.style.top = "0px";
 
-    area.appendChild(heart);
+    gameArea.appendChild(heart);
 
-    let position = 0;
+    let vertical = 0;
 
     const fall = setInterval(() => {
-      position += 2;
-      heart.style.top = position + "px";
+      vertical += 3;
+      heart.style.top = vertical + "px";
 
-      if (position > 255) {
+      const difference = Math.abs(horizontal - basketPosition);
+
+      if (vertical >= 225 && vertical <= 270 && difference < 13) {
+        clearInterval(fall);
+        heart.remove();
+
+        caughtHearts++;
+
+        document.getElementById("heartCount").textContent =
+          caughtHearts + " / 9 caught";
+
+        if (caughtHearts >= 9) {
+          clearInterval(heartSpawner);
+          heartSpawner = null;
+
+          document.getElementById("heartFeedback").textContent =
+            "You caught them all! ♡";
+
+          setTimeout(() => {
+            showStage("heartMessageStage");
+          }, 1200);
+        }
+
+        return;
+      }
+
+      if (vertical > 295) {
         clearInterval(fall);
         heart.remove();
       }
     }, 45);
 
-    heart.addEventListener("click", () => {
-      if (heart.dataset.caught) return;
-
-      heart.dataset.caught = "yes";
-      caughtHearts++;
-
-      document.getElementById("heartCount").textContent =
-        caughtHearts + " / 9 caught";
-
-      clearInterval(fall);
-      heart.remove();
-
-      if (caughtHearts >= 9) {
-        clearInterval(heartSpawner);
-        heartSpawner = null;
-
-        document.getElementById("heartFeedback").textContent =
-          "You caught them all! ♡";
-
-        setTimeout(() => {
-          showStage("heartMessageStage");
-        }, 1200);
-      }
-    });
-
-  }, 850);
+  }, 900);
 }
 
 
@@ -509,12 +534,9 @@ function loadPersonalQuestion() {
 
   question.options.forEach(option => {
     const button = document.createElement("button");
-
     button.className = "option-btn";
     button.textContent = option;
-
     button.onclick = () => answerPersonal(option);
-
     options.appendChild(button);
   });
 }
@@ -548,6 +570,7 @@ function answerPersonal(answer) {
 
 loadPersonalQuestion();
 </script>
+
 
 <script>
 /* SIX HIDDEN CHAT MEMORIES */
